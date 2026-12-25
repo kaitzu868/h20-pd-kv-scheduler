@@ -2,9 +2,11 @@
 
 基于 **vLLM V1 + NIXL** 的单机四卡 H20（96 GB，NV18 全互联）预填充与解码分离（Prefill-Decode Disaggregation）及 KV 容量感知调度实验系统，主战模型为 **Qwen3-32B-FP8**（BF16 KV，TP=1）。
 
-项目重点围绕真实混合负载下的两个系统问题展开实证研究与调度实现：
+项目围绕真实混合负载下的两个系统问题展开实证研究与调度实现：
 1. 在相同 4×H20 硬件资源下，固定比例 PD 分离（1P3D、2P2D、3P1D）相对四副本混布（Chunked Prefill）何时受益、何时退化？
 2. 在 Decode 侧 KV 配额受限时，相比严格 FIFO 准入，加入有界回填（Bounded Backfill）与单卡老化保护（Aging）能为短请求带来多少改善，长请求又会承担什么代价？
+
+![4×H20 分布式 PD 分离与 KV 感知调度架构](assets/architecture.png)
 
 ---
 
@@ -15,6 +17,8 @@
 ### 1. 四卡布局对照（P3 · 107 组、19,032 条请求 · 3 个独立种子中位数）
 
 长短请求按 4:1 混合（短请求 512→256，长请求 8,192→128），SLO 门槛为短请求 TTFT ≤ 1,000 ms、长请求 TTFT ≤ 4,000 ms、两类 TPOT ≤ 80 ms。
+
+![P3 四卡 H20 布局实证对比](assets/p3_layout_comparison.png)
 
 | 流量场景 | 布局（最短队列） | 达标数 / 总发出 | Goodput (req/s) | 相对混布 | 短请求 TTFT P99 | 短请求 TPOT P99 |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -32,6 +36,8 @@
 
 在 3P1D 布局中仅收紧 Decode 端至 14 GiB（实测 57,344 KV tokens，软预算 3,225 块），以 4 个全新独立种子（404、505、606、707）按 C2→C1 与 C1→C2 交替对比 **C1（KV 软预留 + 严格 FIFO 准入）** 与 **C2（增加有界回填与老化保护）**：
 
+![P4 受限 KV 配额调度消融与 500 ms 连续采样对齐](assets/p4_constrained_kv.png)
+
 | 种子 | 短请求达标变化 (C1 → C2) | 短请求达标率差 | 短请求 P99 路由排队 | 整体达标差 | 回填次数 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | 404 | 174 → 187 / 204 | +6.37 pp | 1,518 → 1,167 ms | +15 | 13 |
@@ -44,12 +50,19 @@
 
 ---
 
-## 系统架构与核心模块
+## 核心代码导览
 
-- **单拥有者 KV 感知路由器**（[pd_router.py](pd_router.py)）：按 16-token 块为单位维护每个 D 实例的软预留账本（扣除 10% 安全余量），支持轮询、最短队列与预计 KV 占用率选路，实现队首受阻时的有界回填（后扫 8 条）、单目标 D 老化保护（等待 500 ms 或让行 4 次），以及断连隔离、超时取消与幂等额度归还。
-- **开环回放与双阶段 Pull 转发**（[replay.py](replay.py)、[bench.py](bench.py)、[workload.py](workload.py)）：严格按计划到达时间开环发流，记录发压迟发误差；对接 vLLM V1 Pull 模式 `NixlConnector`，先由 P 实例返回 KV 位置元数据，再由 D 实例经 NIXL 拉取并流式 SSE 返回。
-- **独立连续采样与链路审计**（[sampling.py](sampling.py)、[audit.py](audit.py)、[p3_transport.py](p3_transport.py)）：每 500 ms 由独立线程并行采集各实例 Prometheus `/metrics`（单次超时 300 ms，故障隔离不中断主压测），同步对齐路由器软预留与引擎真实 KV 水位，并交叉核对 UCX 日志、NIXL 传输字节与 NVLink 硬件计数。
-- **离线后台托管与漏斗实验编排**（[manage.py](manage.py)、[campaign.py](campaign.py)、[funnel.py](funnel.py)、[h20.py](h20.py)、[p3.py](p3.py)、[p4.py](p4.py)）：脱离 SSH 的守护进程管理，支持逐组 SHA-256 收据校验、断点续跑、无进展超时保护与受控关机。
+仓库包含核心调度引擎、测试套件以及 P1 到 P4 的自动化实验与复核脚本。阅读代码可优先从以下核心模块入手：
+
+| 模块文件 | 职责 | 关键机制 |
+| :--- | :--- | :--- |
+| [pd_router.py](pd_router.py) | 单拥有者 KV 感知路由器 | 16-token 按块软预留账本、轮询与容量感知选路、有界回填（后扫 8 条）、单目标 D 老化保护（500 ms 或 4 次）、断连隔离与幂等归还 |
+| [replay.py](replay.py) | 开环回放与双阶段 Pull 转发 | 按计划时间开环发流、迟发误差记录、Pull 模式 `NixlConnector` 元数据交接、限时排队与流式 SSE 计时 |
+| [sampling.py](sampling.py) | 独立 500 ms 连续采样器 | 独立线程并发抓取 `/metrics`（单次超时 300 ms，故障隔离），同步对齐路由器软预留与引擎真实 KV 水位 |
+| [h20.py](h20.py) | 布局编排与真机预检 | 8 种单卡至四卡布局（含混布、1P3D、2P2D、3P1D、TP=2）、`nvidia-smi` 拓扑与双向 P2P 带宽探针 |
+| [audit.py](audit.py) · [p3_transport.py](p3_transport.py) | 传输与硬件计数审计 | 核对 NIXL 字节增量、UCX CUDA IPC 协议日志与 NVLink 硬件收发计数偏差（≤ 6 KiB） |
+| [manage.py](manage.py) · [campaign.py](campaign.py) · [funnel.py](funnel.py) | 后台托管与漏斗跑批 | 脱离 SSH 的守护进程管理、逐组 SHA-256 收据与断点续跑、粗扫与精测漏斗编排 |
+| [test_phase0.py](test_phase0.py) · [test_upgrade.py](test_upgrade.py) · [test_p3.py](test_p3.py) · [test_p4.py](test_p4.py) | 离线单测与故障注入测试 | 覆盖正常完成、重复回调、中途取消、超时回收、有界回填、单卡老化保护与采样隔离 |
 
 ---
 
