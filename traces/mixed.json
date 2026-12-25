@@ -1,0 +1,1289 @@
+{
+  "window_ms": 60000,
+  "seed": 42,
+  "rate": 2,
+  "mix": "mixed",
+  "burst": true,
+  "requests": [
+    {
+      "id": "r000000",
+      "at_ms": 0.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1051802512
+    },
+    {
+      "id": "r000001",
+      "at_ms": 500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 958682846
+    },
+    {
+      "id": "r000002",
+      "at_ms": 1000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 599310825
+    },
+    {
+      "id": "r000003",
+      "at_ms": 1500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3163119785
+    },
+    {
+      "id": "r000004",
+      "at_ms": 2000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 440213415
+    },
+    {
+      "id": "r000005",
+      "at_ms": 2500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 136505587
+    },
+    {
+      "id": "r000006",
+      "at_ms": 3000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 127978094
+    },
+    {
+      "id": "r000007",
+      "at_ms": 3500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 402418010
+    },
+    {
+      "id": "r000008",
+      "at_ms": 4000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 939042955
+    },
+    {
+      "id": "r000009",
+      "at_ms": 4500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 999270936
+    },
+    {
+      "id": "r000010",
+      "at_ms": 5000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 3075280817
+    },
+    {
+      "id": "r000011",
+      "at_ms": 5500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2791232393
+    },
+    {
+      "id": "r000012",
+      "at_ms": 6000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3012167820
+    },
+    {
+      "id": "r000013",
+      "at_ms": 6500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2340505846
+    },
+    {
+      "id": "r000014",
+      "at_ms": 7000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1801823908
+    },
+    {
+      "id": "r000015",
+      "at_ms": 7500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3476477323
+    },
+    {
+      "id": "r000016",
+      "at_ms": 8000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3733616459
+    },
+    {
+      "id": "r000017",
+      "at_ms": 8500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 27911967
+    },
+    {
+      "id": "r000018",
+      "at_ms": 9000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 3259052811
+    },
+    {
+      "id": "r000019",
+      "at_ms": 9500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3460967357
+    },
+    {
+      "id": "r000020",
+      "at_ms": 10000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 667779376
+    },
+    {
+      "id": "r000021",
+      "at_ms": 10500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 924765563
+    },
+    {
+      "id": "r000022",
+      "at_ms": 11000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 4111198819
+    },
+    {
+      "id": "r000023",
+      "at_ms": 11500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3279182318
+    },
+    {
+      "id": "r000024",
+      "at_ms": 12000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1445662585
+    },
+    {
+      "id": "r000025",
+      "at_ms": 12500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1541804686
+    },
+    {
+      "id": "r000026",
+      "at_ms": 13000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 3639960595
+    },
+    {
+      "id": "r000027",
+      "at_ms": 13500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1477278577
+    },
+    {
+      "id": "r000028",
+      "at_ms": 14000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2592983555
+    },
+    {
+      "id": "r000029",
+      "at_ms": 14500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1136108454
+    },
+    {
+      "id": "r000030",
+      "at_ms": 15000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 4179500364
+    },
+    {
+      "id": "r000031",
+      "at_ms": 15500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3961228449
+    },
+    {
+      "id": "r000032",
+      "at_ms": 16000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1625792787
+    },
+    {
+      "id": "r000033",
+      "at_ms": 16500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 338444264
+    },
+    {
+      "id": "r000034",
+      "at_ms": 17000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2370996465
+    },
+    {
+      "id": "r000035",
+      "at_ms": 17500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3026113008
+    },
+    {
+      "id": "r000036",
+      "at_ms": 18000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 298737106
+    },
+    {
+      "id": "r000037",
+      "at_ms": 18500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 196814233
+    },
+    {
+      "id": "r000038",
+      "at_ms": 19000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2840104345
+    },
+    {
+      "id": "r000039",
+      "at_ms": 19500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 978815630
+    },
+    {
+      "id": "r000040",
+      "at_ms": 20000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1632629719
+    },
+    {
+      "id": "r000041",
+      "at_ms": 20250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1193887545
+    },
+    {
+      "id": "r000042",
+      "at_ms": 20500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1947382419
+    },
+    {
+      "id": "r000043",
+      "at_ms": 20750.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 2730243887
+    },
+    {
+      "id": "r000044",
+      "at_ms": 21000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3582477022
+    },
+    {
+      "id": "r000045",
+      "at_ms": 21250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 899825838
+    },
+    {
+      "id": "r000046",
+      "at_ms": 21500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2878380452
+    },
+    {
+      "id": "r000047",
+      "at_ms": 21750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1146660997
+    },
+    {
+      "id": "r000048",
+      "at_ms": 22000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 3014295294
+    },
+    {
+      "id": "r000049",
+      "at_ms": 22250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 4022900809
+    },
+    {
+      "id": "r000050",
+      "at_ms": 22500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 701808367
+    },
+    {
+      "id": "r000051",
+      "at_ms": 22750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1985392498
+    },
+    {
+      "id": "r000052",
+      "at_ms": 23000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1629748727
+    },
+    {
+      "id": "r000053",
+      "at_ms": 23250.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 1159417075
+    },
+    {
+      "id": "r000054",
+      "at_ms": 23500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 4249970406
+    },
+    {
+      "id": "r000055",
+      "at_ms": 23750.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 3620021413
+    },
+    {
+      "id": "r000056",
+      "at_ms": 24000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3299881676
+    },
+    {
+      "id": "r000057",
+      "at_ms": 24250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3332894265
+    },
+    {
+      "id": "r000058",
+      "at_ms": 24500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 240251661
+    },
+    {
+      "id": "r000059",
+      "at_ms": 24750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 983753977
+    },
+    {
+      "id": "r000060",
+      "at_ms": 25000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 284277889
+    },
+    {
+      "id": "r000061",
+      "at_ms": 25250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 906164396
+    },
+    {
+      "id": "r000062",
+      "at_ms": 25500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3921889760
+    },
+    {
+      "id": "r000063",
+      "at_ms": 25750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 4049766372
+    },
+    {
+      "id": "r000064",
+      "at_ms": 26000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 2436019774
+    },
+    {
+      "id": "r000065",
+      "at_ms": 26250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1699226064
+    },
+    {
+      "id": "r000066",
+      "at_ms": 26500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3799685197
+    },
+    {
+      "id": "r000067",
+      "at_ms": 26750.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 3927951973
+    },
+    {
+      "id": "r000068",
+      "at_ms": 27000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2761027762
+    },
+    {
+      "id": "r000069",
+      "at_ms": 27250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1970753705
+    },
+    {
+      "id": "r000070",
+      "at_ms": 27500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3199703321
+    },
+    {
+      "id": "r000071",
+      "at_ms": 27750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2411057787
+    },
+    {
+      "id": "r000072",
+      "at_ms": 28000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2314889832
+    },
+    {
+      "id": "r000073",
+      "at_ms": 28250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1128466620
+    },
+    {
+      "id": "r000074",
+      "at_ms": 28500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 3208399878
+    },
+    {
+      "id": "r000075",
+      "at_ms": 28750.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 1554762903
+    },
+    {
+      "id": "r000076",
+      "at_ms": 29000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 941975480
+    },
+    {
+      "id": "r000077",
+      "at_ms": 29250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 4283481572
+    },
+    {
+      "id": "r000078",
+      "at_ms": 29500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 4284391408
+    },
+    {
+      "id": "r000079",
+      "at_ms": 29750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 594130308
+    },
+    {
+      "id": "r000080",
+      "at_ms": 30000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 3698408854
+    },
+    {
+      "id": "r000081",
+      "at_ms": 30250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 470939445
+    },
+    {
+      "id": "r000082",
+      "at_ms": 30500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 656448479
+    },
+    {
+      "id": "r000083",
+      "at_ms": 30750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2694860228
+    },
+    {
+      "id": "r000084",
+      "at_ms": 31000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 687117441
+    },
+    {
+      "id": "r000085",
+      "at_ms": 31250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2559321289
+    },
+    {
+      "id": "r000086",
+      "at_ms": 31500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 4278308761
+    },
+    {
+      "id": "r000087",
+      "at_ms": 31750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2010258946
+    },
+    {
+      "id": "r000088",
+      "at_ms": 32000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2272528809
+    },
+    {
+      "id": "r000089",
+      "at_ms": 32250.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 1079815404
+    },
+    {
+      "id": "r000090",
+      "at_ms": 32500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 2927923735
+    },
+    {
+      "id": "r000091",
+      "at_ms": 32750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3800137469
+    },
+    {
+      "id": "r000092",
+      "at_ms": 33000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2306270004
+    },
+    {
+      "id": "r000093",
+      "at_ms": 33250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3224995600
+    },
+    {
+      "id": "r000094",
+      "at_ms": 33500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1146005448
+    },
+    {
+      "id": "r000095",
+      "at_ms": 33750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 679282378
+    },
+    {
+      "id": "r000096",
+      "at_ms": 34000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1948728483
+    },
+    {
+      "id": "r000097",
+      "at_ms": 34250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 13938521
+    },
+    {
+      "id": "r000098",
+      "at_ms": 34500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 4096608204
+    },
+    {
+      "id": "r000099",
+      "at_ms": 34750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3101361778
+    },
+    {
+      "id": "r000100",
+      "at_ms": 35000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3738848790
+    },
+    {
+      "id": "r000101",
+      "at_ms": 35250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2685643886
+    },
+    {
+      "id": "r000102",
+      "at_ms": 35500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 1281810600
+    },
+    {
+      "id": "r000103",
+      "at_ms": 35750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3614942327
+    },
+    {
+      "id": "r000104",
+      "at_ms": 36000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2744267175
+    },
+    {
+      "id": "r000105",
+      "at_ms": 36250.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 3274958945
+    },
+    {
+      "id": "r000106",
+      "at_ms": 36500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 693847829
+    },
+    {
+      "id": "r000107",
+      "at_ms": 36750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2316615266
+    },
+    {
+      "id": "r000108",
+      "at_ms": 37000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 4095250239
+    },
+    {
+      "id": "r000109",
+      "at_ms": 37250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3344175247
+    },
+    {
+      "id": "r000110",
+      "at_ms": 37500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 2098545541
+    },
+    {
+      "id": "r000111",
+      "at_ms": 37750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 83651970
+    },
+    {
+      "id": "r000112",
+      "at_ms": 38000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 480468219
+    },
+    {
+      "id": "r000113",
+      "at_ms": 38250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3990448177
+    },
+    {
+      "id": "r000114",
+      "at_ms": 38500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1558990517
+    },
+    {
+      "id": "r000115",
+      "at_ms": 38750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3771022520
+    },
+    {
+      "id": "r000116",
+      "at_ms": 39000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2436779490
+    },
+    {
+      "id": "r000117",
+      "at_ms": 39250.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 4067116918
+    },
+    {
+      "id": "r000118",
+      "at_ms": 39500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 338258951
+    },
+    {
+      "id": "r000119",
+      "at_ms": 39750.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 367878761
+    },
+    {
+      "id": "r000120",
+      "at_ms": 40000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 551437149
+    },
+    {
+      "id": "r000121",
+      "at_ms": 40500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2833608204
+    },
+    {
+      "id": "r000122",
+      "at_ms": 41000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2041322270
+    },
+    {
+      "id": "r000123",
+      "at_ms": 41500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 4066684108
+    },
+    {
+      "id": "r000124",
+      "at_ms": 42000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2361388464
+    },
+    {
+      "id": "r000125",
+      "at_ms": 42500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 4141907136
+    },
+    {
+      "id": "r000126",
+      "at_ms": 43000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 909666337
+    },
+    {
+      "id": "r000127",
+      "at_ms": 43500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3989653086
+    },
+    {
+      "id": "r000128",
+      "at_ms": 44000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 2316259067
+    },
+    {
+      "id": "r000129",
+      "at_ms": 44500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3243839315
+    },
+    {
+      "id": "r000130",
+      "at_ms": 45000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1881625505
+    },
+    {
+      "id": "r000131",
+      "at_ms": 45500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3863813067
+    },
+    {
+      "id": "r000132",
+      "at_ms": 46000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 2222971316
+    },
+    {
+      "id": "r000133",
+      "at_ms": 46500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1939118223
+    },
+    {
+      "id": "r000134",
+      "at_ms": 47000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 519709079
+    },
+    {
+      "id": "r000135",
+      "at_ms": 47500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 90341465
+    },
+    {
+      "id": "r000136",
+      "at_ms": 48000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 2526766690
+    },
+    {
+      "id": "r000137",
+      "at_ms": 48500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2379074819
+    },
+    {
+      "id": "r000138",
+      "at_ms": 49000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 988335251
+    },
+    {
+      "id": "r000139",
+      "at_ms": 49500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2527331058
+    },
+    {
+      "id": "r000140",
+      "at_ms": 50000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 983297492
+    },
+    {
+      "id": "r000141",
+      "at_ms": 50500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 289482182
+    },
+    {
+      "id": "r000142",
+      "at_ms": 51000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3888749350
+    },
+    {
+      "id": "r000143",
+      "at_ms": 51500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 134917627
+    },
+    {
+      "id": "r000144",
+      "at_ms": 52000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 3692105921
+    },
+    {
+      "id": "r000145",
+      "at_ms": 52500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1196050747
+    },
+    {
+      "id": "r000146",
+      "at_ms": 53000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2873237671
+    },
+    {
+      "id": "r000147",
+      "at_ms": 53500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 2084839399
+    },
+    {
+      "id": "r000148",
+      "at_ms": 54000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 920140090
+    },
+    {
+      "id": "r000149",
+      "at_ms": 54500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2315992115
+    },
+    {
+      "id": "r000150",
+      "at_ms": 55000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3468173213
+    },
+    {
+      "id": "r000151",
+      "at_ms": 55500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1748309234
+    },
+    {
+      "id": "r000152",
+      "at_ms": 56000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 817804383
+    },
+    {
+      "id": "r000153",
+      "at_ms": 56500.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 405126228
+    },
+    {
+      "id": "r000154",
+      "at_ms": 57000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 416314667
+    },
+    {
+      "id": "r000155",
+      "at_ms": 57500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2005855667
+    },
+    {
+      "id": "r000156",
+      "at_ms": 58000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3710150572
+    },
+    {
+      "id": "r000157",
+      "at_ms": 58500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3131356954
+    },
+    {
+      "id": "r000158",
+      "at_ms": 59000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 232663462
+    },
+    {
+      "id": "r000159",
+      "at_ms": 59500.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 2892078691
+    }
+  ]
+}

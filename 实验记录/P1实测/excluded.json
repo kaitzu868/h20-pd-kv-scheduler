@@ -1,0 +1,11 @@
+[
+  {
+    "run": "p1c128",
+    "trace": "p1mix6",
+    "states": {
+      "ok": 105,
+      "timeout": 15
+    },
+    "accepted": false
+  }
+]

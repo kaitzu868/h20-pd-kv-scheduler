@@ -1,0 +1,79 @@
+{
+  "mode": "http",
+  "complete": true,
+  "sampling": {
+    "ticks": 21,
+    "skipped_ticks": 0,
+    "errors": 0,
+    "workers": {
+      "M0": {
+        "valid": 21,
+        "errors": 0,
+        "peak_kv": 0.05218919538473299,
+        "mean_abs_gap_pp": 0.4658645314661304,
+        "last_counter": 0.0
+      }
+    }
+  },
+  "queue": {
+    "hol_ms": 0.0,
+    "backfills": 0,
+    "protections": 0
+  },
+  "unresolved_blocks": [
+    0
+  ],
+  "metrics": {
+    "all": {
+      "offered": 5,
+      "states": {
+        "ok": 5
+      },
+      "slo_pass": 4,
+      "slo_fraction": 0.8,
+      "goodput_rps": 0.8,
+      "p99_ttft_ms": 2778.0187,
+      "p99_tpot_ms": 35.3035,
+      "p99_late_ms": 2.0736,
+      "p99_queue_ms": 0.0081,
+      "backfills": 0,
+      "queue_timeout_fraction": 0.0,
+      "merged_streams": 0,
+      "p99_itl_ms": 30.8346
+    },
+    "short": {
+      "offered": 4,
+      "states": {
+        "ok": 4
+      },
+      "slo_pass": 3,
+      "slo_fraction": 0.75,
+      "goodput_rps": 0.6,
+      "p99_ttft_ms": 1778.1385,
+      "p99_tpot_ms": 35.3035,
+      "p99_late_ms": 2.0736,
+      "p99_queue_ms": 0.0069,
+      "backfills": 0,
+      "queue_timeout_fraction": 0.0,
+      "merged_streams": 0,
+      "p99_itl_ms": 30.8249
+    },
+    "long": {
+      "offered": 1,
+      "states": {
+        "ok": 1
+      },
+      "slo_pass": 1,
+      "slo_fraction": 1.0,
+      "goodput_rps": 0.2,
+      "p99_ttft_ms": 2778.0187,
+      "p99_tpot_ms": 26.9531,
+      "p99_late_ms": 0.4753,
+      "p99_queue_ms": 0.0081,
+      "backfills": 0,
+      "queue_timeout_fraction": 0.0,
+      "merged_streams": 0,
+      "p99_itl_ms": 182.7075
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "model": "qwen32-fp8",
+  "prefills": [],
+  "decoders": [
+    "http://127.0.0.1:8000"
+  ],
+  "kv_tokens": [
+    210432
+  ],
+  "reserve_pct": 10,
+  "block_size": 16,
+  "policy": "shortest",
+  "admission": false,
+  "backfill": false,
+  "scan": 8,
+  "bypass_limit": 4,
+  "aging_ms": 500,
+  "sample_ms": 500,
+  "sample_timeout_ms": 300,
+  "timeout_ms": 90000,
+  "queue_ms": 3000,
+  "queue_limit": 256,
+  "slo": {
+    "short": [
+      1000,
+      80
+    ],
+    "long": [
+      4000,
+      80
+    ]
+  },
+  "capacities": [
+    11836
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "attempt_snapshots": [
+    {
+      "attempt": "20261224T101041Z-0b97b182",
+      "state": "RUNNING",
+      "started": "2026-12-24T10:10:41+00:00",
+      "updated": "2026-12-24T11:01:59+00:00",
+      "elapsed_s": 3078.2
+    },
+    {
+      "attempt": "20261224T143954Z-414446e3",
+      "state": "DONE",
+      "started": "2026-12-24T14:39:54+00:00",
+      "updated": "2026-12-24T17:01:31+00:00",
+      "elapsed_s": 8496.2
+    }
+  ],
+  "sha256": "40d81900499e5b52d9f72643caeb5cfda34af9e712968ebc74ee76e3bb519fa9",
+  "shortest": {
+    "mixed_steady": {
+      "total": 720,
+      "ttft_miss": 34,
+      "tpot_miss": 0,
+      "p_duration_over_threshold": 0,
+      "short": 34,
+      "long": 0
+    },
+    "mixed_burst": {
+      "total": 768,
+      "ttft_miss": 53,
+      "tpot_miss": 1,
+      "p_duration_over_threshold": 0,
+      "short": 48,
+      "long": 6
+    },
+    "3p1d_steady": {
+      "total": 720,
+      "ttft_miss": 0,
+      "tpot_miss": 0,
+      "p_duration_over_threshold": 0,
+      "short": 0,
+      "long": 0
+    },
+    "3p1d_burst": {
+      "total": 768,
+      "ttft_miss": 4,
+      "tpot_miss": 0,
+      "p_duration_over_threshold": 4,
+      "short": 4,
+      "long": 0
+    },
+    "2p2d_steady": {
+      "total": 720,
+      "ttft_miss": 55,
+      "tpot_miss": 0,
+      "p_duration_over_threshold": 55,
+      "short": 55,
+      "long": 0
+    },
+    "2p2d_burst": {
+      "total": 768,
+      "ttft_miss": 225,
+      "tpot_miss": 0,
+      "p_duration_over_threshold": 215,
+      "short": 202,
+      "long": 23
+    }
+  },
+  "fine_info": {
+    "n": 54,
+    "offered": 13392,
+    "ok": 13392,
+    "passed": 11895,
+    "goodput": 1.8583,
+    "short_slo": 0.9115,
+    "long_slo": 1.0,
+    "median_ttft": 249.3155,
+    "ttft99": 2765.2598,
+    "short_ttft99": 1789.6548,
+    "long_ttft99": 2780.3687,
+    "short_tpot99": 26.9737,
+    "long_tpot99": 27.5846,
+    "tpot_miss": 1,
+    "ttft_miss": 1496,
+    "p_median": 147.801,
+    "after_p": 93.038,
+    "preemptions": 0,
+    "hol_ms": 0.0,
+    "backfills": 0,
+    "protect": 0,
+    "peak_d": 21.4232,
+    "peak_m": 17.78,
+    "peak_p": 7.392,
+    "gap_d": 4.9976,
+    "peak_late99": 2.5998,
+    "merged": 30,
+    "errors": 0,
+    "skipped": 0,
+    "size_gib": 5943.0
+  },
+  "pd_trials": 88,
+  "missing_counters": 0,
+  "ipc": 88,
+  "max_d_gap_kib": 6.0,
+  "bytes": 8615972831232
+}

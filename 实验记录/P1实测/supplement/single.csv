@@ -1,0 +1,2 @@
+run,seqs,trace,kv_tokens,window,n,ok,passed,goodput,short_pass,long_pass,ttft50,ttft99,tpot99,late99,running,waiting,kv_peak,preempt,kv_before,kv_after,duration,output_tps,valid,errors,missed,merged
+p1d128,128,p1mix6,210944,20.0,120,120,0,0.0,0.0,0.0,28086.5,66530.8106,518.9115,1.3636,112.0,85.0,0.9993173025866646,5.0,0.0,0.0,97.16,284.56,195,0,0,0

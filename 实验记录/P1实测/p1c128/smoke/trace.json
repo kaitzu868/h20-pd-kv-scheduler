@@ -1,0 +1,49 @@
+{
+  "window_ms": 5000,
+  "seed": 42,
+  "rate": 1,
+  "mix": "mixed",
+  "burst": false,
+  "requests": [
+    {
+      "id": "r000000",
+      "at_ms": 0.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 1051802512
+    },
+    {
+      "id": "r000001",
+      "at_ms": 1000.0,
+      "kind": "long",
+      "prompt": 8192,
+      "output": 128,
+      "seed": 958682846
+    },
+    {
+      "id": "r000002",
+      "at_ms": 2000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 599310825
+    },
+    {
+      "id": "r000003",
+      "at_ms": 3000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 3163119785
+    },
+    {
+      "id": "r000004",
+      "at_ms": 4000.0,
+      "kind": "short",
+      "prompt": 512,
+      "output": 256,
+      "seed": 440213415
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "evidence-p2-20261224T041959Z-4a5fb683.zip": {
+    "sha256": "bdfa903fe237acb38924ee54682c69c58e25e4a07c5280091d94471cb9bf1468"
+  },
+  "p2/pull": {
+    "bytes": 2684354560,
+    "nvlink_KiB": {
+      "GPU 0 Tx": 2621441,
+      "GPU 0 Rx": 0,
+      "GPU 1 Tx": 0,
+      "GPU 1 Rx": 2621441
+    },
+    "verified_recovery": [
+      "cancel_decode",
+      "orphan_prefill",
+      "recovery"
+    ],
+    "recovery_seconds": {
+      "cancel_decode": 1.038,
+      "orphan_prefill": 30.791,
+      "recovery": 0.527
+    }
+  },
+  "diag-p2-iso1.zip": {
+    "sha256": "4753cd8f606967c149254fe9d8d1cbca395dab3830e4fa082ddeb94a42047f3d"
+  },
+  "iso1/direct": {
+    "bytes": 0,
+    "nvlink_KiB": {
+      "GPU 0 Tx": 0,
+      "GPU 0 Rx": 0,
+      "GPU 1 Tx": 0,
+      "GPU 1 Rx": 0
+    }
+  },
+  "iso1/pull": {
+    "bytes": 2684354560,
+    "nvlink_KiB": {
+      "GPU 0 Tx": 2621441,
+      "GPU 0 Rx": 0,
+      "GPU 1 Tx": 0,
+      "GPU 1 Rx": 2621441
+    }
+  },
+  "iso1/pull_repeat": {
+    "bytes": 2684354560,
+    "nvlink_KiB": {
+      "GPU 0 Tx": 2621435,
+      "GPU 0 Rx": 0,
+      "GPU 1 Tx": 0,
+      "GPU 1 Rx": 2621435
+    }
+  },
+  "diag-p2-bi1.zip": {
+    "sha256": "cb74d75cef06145df0b7d5026414ae2f9a6c5b7ee43dfab84dc29e6df92ea60c"
+  },
+  "bi1/warm": {
+    "bytes": 2684354560,
+    "nvlink_KiB": {
+      "GPU 0 Tx": 2621445,
+      "GPU 0 Rx": 0,
+      "GPU 1 Tx": 0,
+      "GPU 1 Rx": 2621445
+    }
+  },
+  "bi1/local": {
+    "bytes": 0,
+    "nvlink_KiB": {
+      "GPU 0 Tx": 0,
+      "GPU 0 Rx": 0,
+      "GPU 1 Tx": 0,
+      "GPU 1 Rx": 0
+    }
+  },
+  "bi1/pull": {
+    "bytes": 2684354560,
+    "nvlink_KiB": {
+      "GPU 0 Tx": 2621438,
+      "GPU 0 Rx": 0,
+      "GPU 1 Tx": 0,
+      "GPU 1 Rx": 2621438
+    }
+  },
+  "bi1/local_repeat": {
+    "bytes": 0,
+    "nvlink_KiB": {
+      "GPU 0 Tx": 0,
+      "GPU 0 Rx": 0,
+      "GPU 1 Tx": 0,
+      "GPU 1 Rx": 0
+    }
+  },
+  "bi1/pull_repeat": {
+    "bytes": 2684354560,
+    "nvlink_KiB": {
+      "GPU 0 Tx": 2621441,
+      "GPU 0 Rx": 0,
+      "GPU 1 Tx": 0,
+      "GPU 1 Rx": 2621441
+    }
+  },
+  "p2-single-bi.zip": {
+    "sha256": "d28b8ab1e36c2d2588807493c7be07fa80898d68a218a8adc4f9a0e420792770"
+  },
+  "evidence-pairbi-20261224T093951Z-80825c31.zip": {
+    "sha256": "c010d3dad46661c288178fe7dae822445c0494986b78ba1742d88a8072fa8782"
+  },
+  "pairbi/pull": {
+    "bytes": 2684354560,
+    "nvlink_KiB": {
+      "GPU 0 Tx": 2621440,
+      "GPU 0 Rx": 0,
+      "GPU 1 Tx": 0,
+      "GPU 1 Rx": 2621443
+    },
+    "verified_recovery": [
+      "cancel_decode",
+      "orphan_prefill",
+      "recovery"
+    ],
+    "recovery_seconds": {
+      "cancel_decode": 1.045,
+      "orphan_prefill": 30.781,
+      "recovery": 0.525
+    }
+  },
+  "mismatches": {
+    "reference vs p2/pull": {
+      "r000001": {
+        "first_offset": 7,
+        "left": 319,
+        "right": 2529,
+        "positions": 107
+      }
+    },
+    "p2/warm vs p2/pull": {
+      "r000001": {
+        "first_offset": 7,
+        "left": 319,
+        "right": 2529,
+        "positions": 107
+      }
+    },
+    "reference vs iso1/direct": {
+      "r000001": {
+        "first_offset": 59,
+        "left": 6765,
+        "right": 1602,
+        "positions": 66
+      }
+    },
+    "iso1/direct vs iso1/pull": {
+      "r000001": {
+        "first_offset": 79,
+        "left": 11,
+        "right": 1075,
+        "positions": 49
+      }
+    },
+    "iso1/pull vs iso1/pull_repeat": {},
+    "bi1/local vs bi1/local_repeat": {},
+    "bi1/local vs bi1/pull": {},
+    "bi1/pull vs bi1/pull_repeat": {},
+    "bi1/warm vs bi1/pull": {},
+    "reference vs bi1/pull": {
+      "r000001": {
+        "first_offset": 79,
+        "left": 25878,
+        "right": 49400,
+        "positions": 43
+      },
+      "r000003": {
+        "first_offset": 2,
+        "left": 198,
+        "right": 271,
+        "positions": 254
+      }
+    },
+    "bisingle/warm vs bisingle/formal": {},
+    "bisingle/formal vs bi1/pull": {},
+    "bisingle/formal vs pairbi/reference": {},
+    "bisingle/formal vs pairbi/pull": {},
+    "pairbi/warm vs pairbi/pull": {}
+  },
+  "verification": {
+    "single": "20261224T093749Z-82e12348",
+    "pair": "20261224T093951Z-80825c31",
+    "receipt_files": 37,
+    "reference_files": 4,
+    "ucx": "cuda_ipc/cuda",
+    "recovery_checked": true
+  }
+}

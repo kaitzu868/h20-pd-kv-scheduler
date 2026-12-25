@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14 GiB 下的队头阻塞与回填 · H20</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f2;color:#172d36;font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}main{width:min(1120px,95%);margin:36px auto}header{padding:24px 30px;border-radius:14px;background:#152f3c;color:#fbfcf8}
+h1{font-size:clamp(22px,4vw,34px);letter-spacing:.01em;margin:8px 0}h2{margin:0;font-size:20px}small,header span{letter-spacing:.08em;font-weight:bold}header span{color:#a7e5d6}header p{color:#cfdee0;margin:0}
+section{background:white;border:1px solid #dce2df;padding:22px 26px;margin:16px 0;border-radius:14px}
+p{margin:6px 0 14px;color:#48636d}.stats,.bar{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.stats div{flex:1;min-width:146px;padding:10px 14px;border-left:3px solid #158379;background:#f5f8f7}.stats b{font-size:24px;display:block}.bar{justify-content:space-between}button,select{font:inherit;border-radius:7px;border:1px solid #c7d5d6;background:#fff;color:#153745;padding:5px 10px;cursor:pointer}button[aria-pressed=true]{background:#164c52;color:white}
+.scroll{overflow-x:auto}table{white-space:nowrap;width:100%;font-size:14px;text-align:right;border-collapse:collapse}th,td{padding:9px 12px;border-bottom:1px solid #ebeeec}th{color:#4b6370;font-size:13px}th:first-child,td:first-child{text-align:left}tbody tr:hover{background:#eff8f6}
+.c1{color:#435cb1}.c2{color:#08776d}.hot{color:#a04512}.muted{color:#5e7078;font-size:13px}.chart{min-width:620px;width:100%;display:block}svg text{font-size:13px;fill:#526878}footer{color:#536973;font-size:13px}.warn{color:#f6ddb0}#story{padding:11px 15px;background:#f1f7f5;border-radius:8px}a{color:#0a7069}
+@media(max-width:650px){main{margin:10px auto}section,header{padding:17px 14px}.stats div{min-width:125px}.stats b{font-size:19px}}
+</style>
+<main>
+<header><span>H20 × 4　/　3P1D　/　QWEN3-32B-FP8</span><h1>当队首放不下，谁能先走？</h1>
+<p>Decode 端限定 14 GiB KV。固定流量与准入预算，比较严格 FIFO 和有界回填。<br><b id="state" class="warn"></b></p></header>
+<section><h2>同一种子，两种策略</h2><p>每个种子交替安排先后顺序。下表的变化均为 C2 减 C1。探针 911 只用于决定是否继续。</p>
+<div class="stats" id="stats"></div><div class="scroll"><table id="paired"></table></div>
+<p class="muted">达标率同时考虑 TTFT 和 TPOT。超时与拒绝计入分母。正数表示增加，负数表示减少。最长等待增加意味着最慢请求付出了代价。</p></section>
+<section><div class="bar"><h2>检查单个种子</h2><div id="seeds" class="bar"></div></div>
+<p id="spec"></p><div class="scroll"><table id="detail"></table></div>
+<div class="bar" style="margin-top:18px"><div><b class="c1">━ C1 · FIFO</b>　<b class="c2">━ C2 · 回填与老化保护</b>　<span class="hot">● 回填派发</span></div>
+<select id="mode" aria-label="时间序列指标"><option value="queue">路由等待请求数</option><option value="reserved">软预留块数</option><option value="kv">引擎 KV 使用率</option></select></div>
+<div class="scroll"><svg id="plot" viewBox="0 0 1000 268" class="chart" role="img" aria-label="两种策略逐时对照"></svg></div>
+<div class="muted">灰底为 3.2 RPS 突发期，其余发流时间为 1.6 RPS。虚线标出发流结束，右侧为排空。橙点单独标在图顶，表示派发时刻。500 ms 采样可能漏掉短峰值。</div>
+</section>
+<section><div class="bar"><h2>逐请求查看</h2><label>筛选 <select id="filter"><option value="backfill">发生过回填</option><option value="flip">达标状态变化</option><option value="long">全部长请求</option><option value="all">全部请求</option></select></label></div>
+<p id="story"></p><div class="scroll" style="max-height:395px"><table id="requests"></table></div>
+<p class="muted">所有时延单位为毫秒。相同请求在两次回放时可能进入不同批次。单条请求的变化可帮助理解机制，整体效果以各种子的配对结果为准。</p></section>
+<footer>硬件与软件　单机 4×H20，BF16 KV，vLLM V1，NIXL。短请求 512→256，长请求 8192→128。TTFT 目标为 1,000 / 4,000 ms，TPOT 目标为 80 ms。<br>数据文件　<a href="trials.csv">分组</a>　<a href="samples.csv">连续采样</a>　<a href="requests.csv">请求</a>　<a href="summary.json">复核摘要</a></footer>
+</main>
+<script>
+const data=/*DATA*/;
+const el=id=>document.getElementById(id),num=(v,n=1)=>v==null||v===''?'—':Number(v).toFixed(n),signed=(v,n=2)=>(v>0?'+':'')+num(v,n);
+const S=data.summary, pair=S.paired_C2_minus_C1, med=S.median_paired_delta, T=data.trials;
+const keys=[...new Set(T.map(t=>t.seed))].sort((a,b)=>(a==='911')-(b==='911')||+a-+b);
+let active=keys[0];
+const table=(id,cols,rows)=>{el(id).innerHTML='<thead><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody>'};
+el('state').textContent=({MEASURED:'正式精测通过',PROBE_ONLY:'仅完成探针',REVIEW:'需复核'})[S.selection.outcome]+'　·　'+S.groups+' 组　·　'+T.reduce((n,v)=>n+ +v.offered,0)+' 次请求';
+if(med)el('stats').innerHTML=[['短请求达标率',signed(100*med.short_slo_fraction)+' 个百分点'],['长请求达标率',signed(100*med.long_slo_fraction)+' 个百分点'],['有效吞吐',signed(med.goodput,3)+' 请求/秒'],['短请求 P99 排队',signed(med.short_p99_queue_ms,1)+' ms']].map(([a,b])=>'<div>'+a+' · 配对中位数<b>'+b+'</b></div>').join('');
+if(pair.length)table('paired',['种子','短请求达标率变化','长请求达标率变化','整体达标数变化','Goodput 变化','长请求最长等待变化'],pair.map(r=>[r.seed,signed(100*r.short_slo_fraction)+' pp',signed(100*r.long_slo_fraction)+' pp',signed(r.passed,0),signed(r.goodput,3),signed(r.long_max_wait_ms,1)+' ms']));
+function plot(){
+ const m=el('mode').value, rows=data.samples.filter(r=>r.seed===active), windowS=active==='911'?90:120;
+ const maxT=Math.max(windowS,...rows.map(r=>+r.ms/1000)), top=m==='kv'?1:m==='reserved'?3584:Math.max(1,...rows.map(r=>+r.queue));
+ const x=s=>65+909*s/maxT,y=v=>223-178*v/top;
+ let svg='<rect x="'+x(windowS/3)+'" y="39" width="'+(x(2*windowS/3)-x(windowS/3))+'" height="184" fill="#f0f1ee"/>';
+ const steps=m==='queue'?Math.min(top,4):4;
+ for(let i=0;i<=steps;i++){
+   const v=m==='queue'?Math.round(top*i/steps):top*i/steps;
+   svg+='<path stroke="#dfe6e6" d="M65 '+y(v)+'H974"/><text text-anchor="end" x="56" y="'+(y(v)+4)+'">'+(m==='kv'?Math.round(v*100)+'%':v)+'</text>';
+ }
+ for(let i=0;i<=6;i++){const s=windowS*i/6;svg+='<text text-anchor="middle" x="'+x(s)+'" y="247">'+s+' s</text>'}
+ svg+='<path stroke="#8396a1" stroke-dasharray="4 4" d="M'+x(windowS)+' 38V223"/>';
+ if(m==='reserved')svg+='<path stroke="#b96936" stroke-dasharray="5 5" d="M65 '+y(3225)+'H974"/><text x="80" y="'+(y(3225)-5)+'">准入上限 3,225</text>';
+ for(const p of ['C1','C2']){
+   const list=rows.filter(r=>r.policy===p);
+   const points=list.map((r,i)=>(!i||r.ms-list[i-1].ms>900?'M':'L')+x(r.ms/1000).toFixed(1)+' '+y(r[m]).toFixed(1)).join(' ');
+   svg+='<path d="'+points+'" fill="none" stroke="'+(p==='C1'?'#435cb1':'#078373')+'" stroke-width="2.2" opacity=".86"/>';
+ }
+ for(const r of data.requests.filter(q=>q.seed===active&&q.backfill_for))svg+='<circle cx="'+x(r.dispatch_ms/1000)+'" cy="25" r="4" fill="#c45d24"><title>'+r.id+' · '+num(r.dispatch_ms/1000,3)+' s</title></circle>';
+ el('plot').innerHTML=svg;
+}
+function detail(){
+ const list=T.filter(r=>r.seed===active).sort((a,b)=>a.policy.localeCompare(b.policy));
+ el('spec').textContent=(active==='911'?'探针 · 90 秒':'正式精测 · 120 秒')+'，每组 '+list[0].offered+' 条。相同种子使用同一份输入与到达计划。';
+ table('detail',['策略','短请求达标','长请求达标','Goodput','短 TTFT P99','长最长等待','回填','保护','D 峰值','抢占'],list.map(r=>[r.policy,r.short_slo_pass+'/'+r.short_offered,r.long_slo_pass+'/'+r.long_offered,num(r.goodput,3),num(r.short_p99_ttft_ms),num(r.long_max_wait_ms),r.backfills,r.protections,num(100*r.d_peak,2)+'%',r.d_preempt]));
+ const req=data.requests.filter(q=>q.seed===active), a=new Map(req.filter(q=>q.policy==='C1').map(r=>[r.id,r]));
+ const b=req.filter(r=>r.policy==='C2'),f=el('filter').value;
+ const visible=b.filter(r=>({all:true,flip:a.get(r.id).passed!==r.passed,long:r.kind==='long',backfill:!!r.backfill_for})[f]);
+ const pass=v=>v.status!=='ok'?v.status:v.passed==='1'?'达标':'超标';
+ el('story').textContent='共 '+visible.length+' 条，C2 下新增达标 '+visible.filter(r=>+r.passed>+a.get(r.id).passed).length+' 条，失去达标 '+visible.filter(r=>+r.passed<+a.get(r.id).passed).length+' 条。';
+ table('requests',['请求 ID','类别','计划时间 (s)','C1 排队','C2 排队','C1 首字','C2 首字','绕过队首','达标变化'],visible.map(r=>{const k=a.get(r.id);return [r.id,r.kind==='short'?'短':'长',num(r.at_ms/1000,3),num(k.queue_ms,2),num(r.queue_ms,2),num(k.ttft_ms),num(r.ttft_ms),r.backfill_for||'—',pass(k)+' → '+pass(r)]}));
+ for(const btn of el('seeds').children)btn.setAttribute('aria-pressed',btn.value===active);
+ plot();
+}
+for(const k of keys){const btn=document.createElement('button');btn.value=k;btn.textContent=k==='911'?'探针 911':k;btn.onclick=()=>{active=k;detail()};el('seeds').append(btn)}
+el('mode').onchange=plot;el('filter').onchange=detail;detail();
+</script></html>

@@ -1,0 +1,25 @@
+{
+  "p1c128": {
+    "seqs": 128,
+    "batch": 4096,
+    "plan_hash": "6ee7765be373c7616a0b42cd83305e96c20ac16437d2a329799efd63577e9c49",
+    "attempt": "20261224T034352Z-1855952d",
+    "warm_vs_formal": []
+  },
+  "p1c64": {
+    "seqs": 64,
+    "batch": 4096,
+    "plan_hash": "d7e57174f0b031c2e367a238dcb985ccd2e1872d8b2d9f9df82f8f266c2e24f5",
+    "attempt": "20261224T033508Z-148a4fb7",
+    "warm_vs_formal": []
+  },
+  "between_runs": {
+    "r000001": {
+      "offset": 7,
+      "tokens": {
+        "p1c128": 2529,
+        "p1c64": 319
+      }
+    }
+  }
+}
