@@ -27,3 +27,13 @@ study_view.py
 实验记录/P3进度.html
 output/pdf/四卡H20推理系统技术方案.pdf
 output/documents/四卡H20推理系统技术方案.docx
+
+# Local validation and profiling artifacts
+.local-deps/
+.client/
+evidence/
+*.nsys-rep.sqlite
+*.sqlite
+.env
+.env.*
+!.env.example

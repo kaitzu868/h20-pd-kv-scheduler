@@ -12,10 +12,8 @@ def build():
         ref = BASE/"reference"
     recipe("paircheck", ["smoke"], 1, 4096, "/model", str(ref))
     files = [*SOURCES, "activate-h20.sh", "pair.sh", "pair_prep.py", "pair_probe.py", "pair_pack.py",
-             "pair_manifest.json", "requirements.txt", "rehearse.py", "test_manager.py",
-             "test_phase0.py", "test_upgrade.py", "test_paircheck.py"]
-    if (BASE/"双卡开机与验收.md").exists():
-        files.append("双卡开机与验收.md")
+             "pair_manifest.json", "requirements.txt", "rehearse.py", "tests/__init__.py", "tests/test_manager.py",
+             "tests/test_phase0.py", "tests/test_upgrade.py", "tests/test_paircheck.py"]
     wheels = sorted((BASE/"wheels").glob("*-none-any.whl"))
     if not wheels:
         raise ValueError("missing offline wheels")

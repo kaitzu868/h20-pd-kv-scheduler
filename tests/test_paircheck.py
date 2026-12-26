@@ -21,7 +21,7 @@ import manage
 import pair_prep
 import pair_probe
 
-ROOT = Path(__file__).resolve().parent
+ROOT = campaign.BASE
 REF = ROOT/"reference"
 if not REF.exists():
     REF = ROOT/"实验记录/P1实测/p1c64/smoke"
@@ -175,8 +175,9 @@ class ManagedPair(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp)
             for name in [*campaign.SOURCES,"pair_prep.py","pair_probe.py","pair_manifest.json",
-                         "test_paircheck.py","activate-h20.sh","pair.sh"]:
+                         "activate-h20.sh","pair.sh"]:
                 shutil.copyfile(ROOT/name,path/name)
+            shutil.copyfile(__file__, path/"test_paircheck.py")
             shutil.copytree(REF, path/"reference")
             (path/"traces").mkdir()
             shutil.copyfile(ROOT/"traces/smoke.json",path/"traces/smoke.json")

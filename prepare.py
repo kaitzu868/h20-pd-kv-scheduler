@@ -46,17 +46,15 @@ def main():
     dependencies = sorted(wheels.glob("*-none-any.whl"))
     if not dependencies:
         raise SystemExit("Missing local offline wheelhouse")
-    files = ["manage.py", "campaign.py", "test_manager.py", "运行与恢复.md", "项目进度.md", "activate-h20.sh",
-             "sampling.py", "funnel.py", "report.py", "rehearse.py", "test_upgrade.py",
+    files = ["manage.py", "campaign.py", "tests/__init__.py", "tests/test_manager.py", "运行与恢复.md", "activate-h20.sh",
+             "sampling.py", "funnel.py", "report.py", "rehearse.py", "tests/test_upgrade.py",
              "pd_router.py", "replay.py", "workload.py", "simulate.py", "audit.py",
-             "bench.py", "h20.py", "test_phase0.py", "prepare.py", "requirements.txt",
+             "bench.py", "h20.py", "tests/test_phase0.py", "prepare.py", "requirements.txt",
              "四卡推理项目建议.md", "H20单卡验收.md"]
-    if Path("README.md").exists():
-        files.append("README.md")
+    files += [name for name in ("README.md", "README.en.md", "docs/reproduce.md") if Path(name).is_file()]
     if Path("实验记录/README.md").exists():
         files.append("实验记录/README.md")
     files += [str(p) for p in (Path("实验记录/八种布局与并行策略.md"),
-                               Path("实验记录/P1单卡交接.md"),
                                Path("output/pdf/四卡H20推理系统技术方案-v2.pdf"),
                                Path("output/documents/四卡H20推理系统技术方案-v2.docx"))
               if p.is_file()]

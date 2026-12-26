@@ -243,7 +243,7 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(manifest["trace_sha256"], json.loads(
             (self.out / "baseline" / "run.json").read_text())["trace_sha256"])
         self.assertEqual((self.out / "pd" / "source" / "pd_router.py").read_bytes(),
-                         Path(__file__).with_name("pd_router.py").read_bytes())
+                         (Path(__file__).resolve().parents[1] / "pd_router.py").read_bytes())
         record["tokens"][1] = 12
         path.write_text(json.dumps(record))
         self.assertEqual(compare(self.out / "baseline", self.out / "pd")["first"]["offset"], 1)

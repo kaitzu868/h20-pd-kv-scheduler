@@ -14,15 +14,15 @@ def build(limited=False, target_name=None, locality=False):
     if not ref.exists():
         ref=base/"reference"
     manifest=c.load(base/"pair_manifest.json")
-    paths=[*c.SOURCES,*p3.EXTRA,"pair_probe.py","pair.sh","test_phase0.py","test_manager.py",
-           "test_paircheck.py","test_upgrade.py","test_p3.py","p3_rehearse.py","rehearse.py",
+    paths=[*c.SOURCES,*p3.EXTRA,"pair_probe.py","pair.sh","tests/test_phase0.py","tests/__init__.py", "tests/test_manager.py",
+           "tests/test_paircheck.py","tests/test_upgrade.py","tests/test_p3.py","p3_rehearse.py","rehearse.py",
            "p3_pack.py","p3_validate.sh","四卡开机与验收.md","traces/short.json",
            "traces/long.json","traces/mixed.json"]
     if limited:
-        paths += ["p4.py","p4.sh","p4_estimate.py","p4_rehearse.py","test_p4.py",
+        paths += ["p4.py","p4.sh","p4_estimate.py","p4_rehearse.py","tests/test_p4.py",
                   "p4_validate.sh","受限KV开机与验收.md"]
     if locality:
-        paths += ["p5.py","p5.sh","p5_profile.py","test_p5.py","p5_rehearse.py",
+        paths += ["p5.py","p5.sh","p5_profile.py","tests/test_p5.py","p5_rehearse.py",
                   "p5_validate.sh","P5开卡与验收.md"]
     wheels=sorted((base/"wheels").glob("*-none-any.whl"))
     if not wheels:
