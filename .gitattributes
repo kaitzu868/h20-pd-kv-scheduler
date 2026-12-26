@@ -1,0 +1,8 @@
+# Keep shell scripts portable and experiment source digests stable.
+*.sh text eol=lf
+*.py text eol=lf
+# pair_manifest.json pins the exact bytes of the single-GPU reference.
+**/smoke/*.json text eol=lf
+**/smoke/*.jsonl text eol=lf
+# The manifest was generated with CRLF for the exported reference metadata only.
+**/smoke/reference.json -text whitespace=cr-at-eol

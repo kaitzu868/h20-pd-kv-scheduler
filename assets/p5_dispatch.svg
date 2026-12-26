@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="476" viewBox="0 0 1120 476">
+<title>同一组请求在全局保护和单卡保护下的路由派发时间</title>
+<rect width="1120" height="476" rx="16" fill="#f6f9fc"/>
+<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#12283f">
+<text x="32" y="42" font-size="26" fill="#12283f" font-weight="700" text-anchor="start">D1 为长请求留出空间，D0 继续接收短请求</text>
+<text x="1088" y="41" font-size="16" fill="#48617d" font-weight="600" text-anchor="end">P5  /  2P2D  /  SEED 1101</text>
+<text x="32" y="79" font-size="16" fill="#48617d" font-weight="400" text-anchor="start">横轴从队首计划到达起算，线段从入队延伸至派发。</text>
+<circle cx="756" cy="73" r="6" fill="#af4c21"/>
+<text x="769" y="79" font-size="17" fill="#af4c21" font-weight="600" text-anchor="start">全局保护</text>
+<circle cx="926" cy="73" r="6" fill="#00766c"/>
+<text x="939" y="79" font-size="17" fill="#00766c" font-weight="600" text-anchor="start">单卡保护</text>
+<path d="M215.0 128 V418" stroke="#d3dfea"/>
+<text x="215.0" y="115" font-size="15" fill="#48617d" font-weight="400" text-anchor="middle">0 ms</text>
+<path d="M359.0 128 V418" stroke="#d3dfea"/>
+<text x="359.0" y="115" font-size="15" fill="#48617d" font-weight="400" text-anchor="middle">400 ms</text>
+<path d="M503.0 128 V418" stroke="#d3dfea"/>
+<text x="503.0" y="115" font-size="15" fill="#48617d" font-weight="400" text-anchor="middle">800 ms</text>
+<path d="M647.0 128 V418" stroke="#d3dfea"/>
+<text x="647.0" y="115" font-size="15" fill="#48617d" font-weight="400" text-anchor="middle">1200 ms</text>
+<path d="M791.0 128 V418" stroke="#d3dfea"/>
+<text x="791.0" y="115" font-size="15" fill="#48617d" font-weight="400" text-anchor="middle">1600 ms</text>
+<text x="864" y="115" font-size="15" fill="#48617d" font-weight="400" text-anchor="middle">派发到</text>
+<text x="1036" y="115" font-size="15" fill="#48617d" font-weight="400" text-anchor="end">TTFT</text>
+<text x="32" y="170" font-size="18" fill="#12283f" font-weight="600" text-anchor="start">r000151</text>
+<text x="129" y="170" font-size="16" fill="#48617d" font-weight="400" text-anchor="start">队首</text>
+<path d="M215.39 150 H769.51" stroke="#af4c21" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<circle cx="769.51" cy="150" r="7" fill="#af4c21"/>
+<text x="864" y="156" font-size="17" fill="#af4c21" font-weight="600" text-anchor="middle">D0</text>
+<text x="1036" y="156" font-size="17" fill="#af4c21" font-weight="600" text-anchor="end">4,288 ms</text>
+<path d="M215.1 178 H737.27" stroke="#00766c" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<circle cx="737.27" cy="178" r="7" fill="#00766c"/>
+<text x="864" y="184" font-size="17" fill="#00766c" font-weight="600" text-anchor="middle">D1</text>
+<text x="1036" y="184" font-size="17" fill="#00766c" font-weight="600" text-anchor="end">4,284 ms</text>
+<path d="M32 200 H1088" stroke="#dae4ed"/>
+<text x="32" y="242" font-size="18" fill="#12283f" font-weight="600" text-anchor="start">r000153</text>
+<text x="129" y="242" font-size="16" fill="#48617d" font-weight="400" text-anchor="start">回填</text>
+<path d="M440.16 222 H769.85" stroke="#af4c21" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<circle cx="769.85" cy="222" r="7" fill="#af4c21"/>
+<text x="864" y="228" font-size="17" fill="#af4c21" font-weight="600" text-anchor="middle">D1</text>
+<text x="1036" y="228" font-size="17" fill="#af4c21" font-weight="600" text-anchor="end">4,074 ms</text>
+<path d="M440.45 250 H440.45" stroke="#00766c" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<circle cx="440.45" cy="250" r="7" fill="#00766c"/>
+<text x="864" y="256" font-size="17" fill="#00766c" font-weight="600" text-anchor="middle">D0</text>
+<text x="1036" y="256" font-size="17" fill="#00766c" font-weight="600" text-anchor="end">880 ms</text>
+<path d="M32 272 H1088" stroke="#dae4ed"/>
+<text x="32" y="314" font-size="18" fill="#12283f" font-weight="600" text-anchor="start">r000154</text>
+<text x="129" y="314" font-size="16" fill="#48617d" font-weight="400" text-anchor="start">回填</text>
+<path d="M552.77 294 H769.98" stroke="#af4c21" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<circle cx="769.98" cy="294" r="7" fill="#af4c21"/>
+<text x="864" y="300" font-size="17" fill="#af4c21" font-weight="600" text-anchor="middle">D0</text>
+<text x="1036" y="300" font-size="17" fill="#af4c21" font-weight="600" text-anchor="end">3,167 ms</text>
+<path d="M552.89 322 H552.89" stroke="#00766c" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<circle cx="552.89" cy="322" r="7" fill="#00766c"/>
+<text x="864" y="328" font-size="17" fill="#00766c" font-weight="600" text-anchor="middle">D0</text>
+<text x="1036" y="328" font-size="17" fill="#00766c" font-weight="600" text-anchor="end">1,310 ms</text>
+<path d="M32 344 H1088" stroke="#dae4ed"/>
+<text x="32" y="386" font-size="18" fill="#12283f" font-weight="600" text-anchor="start">r000155</text>
+<text x="129" y="386" font-size="16" fill="#48617d" font-weight="400" text-anchor="start">回填</text>
+<path d="M665.15 366 H770.12" stroke="#af4c21" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<circle cx="770.12" cy="366" r="7" fill="#af4c21"/>
+<text x="864" y="372" font-size="17" fill="#af4c21" font-weight="600" text-anchor="middle">D1</text>
+<text x="1036" y="372" font-size="17" fill="#af4c21" font-weight="600" text-anchor="end">3,449 ms</text>
+<path d="M665.11 394 H665.11" stroke="#00766c" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+<circle cx="665.11" cy="394" r="7" fill="#00766c"/>
+<text x="864" y="400" font-size="17" fill="#00766c" font-weight="600" text-anchor="middle">D0</text>
+<text x="1036" y="400" font-size="17" fill="#00766c" font-weight="600" text-anchor="end">411 ms</text>
+<path d="M32 416 H1088" stroke="#dae4ed"/>
+<text x="32" y="450" font-size="17" fill="#344e69" font-weight="400" text-anchor="start">仅展示保护期内的三次回填。短请求首字门槛为 1,000 ms，r000154 虽提前派发，仍未达标。</text>
+</g>
+</svg>
