@@ -11,7 +11,8 @@ FIGURE = ROOT / "assets/p5_dispatch.svg"
 
 
 def rows(phase, name="trials"):
-    path = ROOT / f"实验记录/P{phase}实测/{name}.csv"
+    folders = {3: "p3_layout", 4: "p4_capacity", 5: "p5_locality"}
+    path = ROOT / "results" / folders[phase] / f"{name}.csv"
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
@@ -37,7 +38,7 @@ def layout_results(trials):
               (round(100 * (split[0] / base[0] - 1), 1), base[1], split[1]), expected)
         if burst == "True":
             check("P3 2P2D burst gain %", round(100 * (groups["2p2d"][0] / base[0] - 1), 1), -22.8)
-    stats = json.loads((ROOT / "实验记录/P3实测/overview.json").read_text(encoding="utf8"))
+    stats = json.loads((ROOT / "results/p3_layout/overview.json").read_text(encoding="utf8"))
     burst = stats["shortest"]["2p2d_burst"]
     check("P3 late before leaving P / late TTFT",
           (burst["p_duration_over_threshold"], burst["ttft_miss"]), (215, 225))

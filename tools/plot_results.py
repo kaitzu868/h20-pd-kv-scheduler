@@ -12,7 +12,7 @@ from check_results import ROOT, rows
 from matplotlib.ticker import StrMethodFormatter
 
 OUT = ROOT / "assets"
-DATA = ROOT / "实验记录"
+DATA = ROOT / "results"
 NAVY, GRAY, GRID = "#1c376e", "#50637e", "#dce4ee"
 BLUE, GREEN, AMBER, RED = "#2e6eb3", "#139773", "#dc7900", "#bd392c"
 mpl.rcParams.update(
@@ -80,7 +80,7 @@ def layouts():
     rates = sorted({k[1] for k in coarse})
     assert len(seeds) == 3 and len(fine) == 18 and len(coarse) == 16
     assert {t["seed"] for t in coarse.values()} == {"42"}
-    miss = json.loads((DATA / "P3实测" / "overview.json").read_text(encoding="utf-8-sig"))["shortest"][
+    miss = json.loads((DATA / "p3_layout" / "overview.json").read_text(encoding="utf-8-sig"))["shortest"][
         "2p2d_burst"
     ]
     assert miss["ttft_miss"] == sum(int(fine["2p2d", True, s]["all_ttft_miss"]) for s in seeds)

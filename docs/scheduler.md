@@ -1,6 +1,6 @@
 # KV 感知路由、准入与单卡保护
 
-[首页](../README.md) · [实现](../pd_router.py) · [回放调用方](../replay.py) · [单元测试](../tests/test_phase0.py) · [多 D 对照](../实验记录/P5多D局部保护实测.md)
+[首页](../README.md) · [实现](../src/pd_router.py) · [回放调用方](../src/replay.py) · [单元测试](../tests/test_phase0.py) · [多 D 对照](../results/p5_locality/README.md)
 
 **English overview.** Routing ranks eligible workers. Admission checks the remaining soft budget. Backfill admits the oldest smaller request that fits within a bounded scan. Once the head has waited 500 ms or has been bypassed four times, local protection excludes one decode worker from backfill. The head can use any eligible worker that becomes available. This is a single-owner router.
 
@@ -37,7 +37,7 @@ elif backfill enabled:
 
 ![种子 1101 实测的派发顺序](../assets/p5_dispatch.svg)
 
-在[逐请求记录](../实验记录/P5实测/requests.csv)中按种子 1101 和 `r000154` 配对。全局保护下排队 603.36 ms，局部保护下约 0.005 ms。后者从派发到首字仍需 1,309.29 ms，已超过短请求的 1 秒门槛。改善排队未必增加达标数。
+在[逐请求记录](../results/p5_locality/requests.csv)中按种子 1101 和 `r000154` 配对。全局保护下排队 603.36 ms，局部保护下约 0.005 ms。后者从派发到首字仍需 1,309.29 ms，已超过短请求的 1 秒门槛。改善排队未必增加达标数。
 
 ## 3. 账本一致性与开销
 
@@ -55,4 +55,4 @@ elif backfill enabled:
 
 ## 4. 如何检验策略
 
-[P4](../实验记录/P4受限KV实测.md) 固定 3P1D 配额，对照 FIFO 与回填加老化。它不能单独识别老化的贡献。[P5](../实验记录/P5多D局部保护实测.md) 固定 2P2D 配额，只改变保护范围。用 [other_d.csv](../实验记录/P5实测/other_d.csv) 核验保护卡、实际派发卡、回填请求和队首顺序。四个种子上 13 个受保护队首共发生 21 次异卡回填，未发现冲突。无准入基线达到 746/1,024，局部保护为 741/1,024。结论限于需要准入时两种保护范围的比较。
+[P4](../results/p4_capacity/README.md) 固定 3P1D 配额，对照 FIFO 与回填加老化。它不能单独识别老化的贡献。[P5](../results/p5_locality/README.md) 固定 2P2D 配额，只改变保护范围。用 [other_d.csv](../results/p5_locality/other_d.csv) 核验保护卡、实际派发卡、回填请求和队首顺序。四个种子上 13 个受保护队首共发生 21 次异卡回填，未发现冲突。无准入基线达到 746/1,024，局部保护为 741/1,024。结论限于需要准入时两种保护范围的比较。

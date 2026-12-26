@@ -27,9 +27,9 @@
 
 ## 代码定位
 
-- [布局与进程参数](../h20.py)
-- [分组和消融策略](../campaign.py)
-- [P/D 选路与准入](../pd_router.py)
-- [传输元数据交接](../replay.py)
+- [布局与进程参数](../runtime/h20.py)
+- [分组和消融策略](../runtime/campaign.py)
+- [P/D 选路与准入](../src/pd_router.py)
+- [传输元数据交接](../src/replay.py)
 
-实测范围见[双卡验收](P2双卡实测.md)、[四卡主线](P3四卡实测.md)、[受限 KV 补测](P4受限KV实测.md)和[双 D 局部保护](P5多D局部保护实测.md)。
+实测范围见[双卡验收](../results/p2_correctness/README.md)、[四卡主线](../results/p3_layout/README.md)、[受限 KV 补测](../results/p4_capacity/README.md)和[双 D 局部保护](../results/p5_locality/README.md)。

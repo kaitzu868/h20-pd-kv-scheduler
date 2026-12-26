@@ -1,12 +1,14 @@
 # P4 开卡前记录
 
-> 本文保留开卡前的预演条件。设备实测结果见[P4 受限 KV 实测](P4受限KV实测.md)。
+> 归档复核命令在[独立运行目录](../../docs/reproduce.md)中执行。下方数据链接指向仓库内的历史测量结果。
+
+> 本文保留开卡前的预演条件。设备实测结果见[P4 受限 KV 实测](README.md)。
 
 本地阶段只读 P3 原始归档，使用 CPU 和回环网络。没有连接 AutoDL、开卡或复用关机授权。P3 的 107 组结果及归档保留不动。
 
 ## 选择与复现
 
-- [协议和部署步骤](../受限KV开机与验收.md) · [48 组离线回放](P4实测/sensitivity.csv) · 预生成轨迹和任务索引（本地 `out/P4-plan/plan.json`）
+- [协议和部署步骤](../../docs/runbooks/p4.md) · [48 组离线回放](sensitivity.csv) · 预生成轨迹和任务索引（本地 `out/P4-plan/plan.json`）
 - 独立部署包（本地 `out/H20-P4-ready.zip`） · SHA-256（本地 `out/H20-P4-ready.sha256`） · Linux 验收日志（本地 `out/p4-verified.log`）
 - 在项目根目录执行 `python p4_estimate.py` 可重算选档结果。依赖本地原始 P3 ZIP。部署包不含原始实验日志、模型和登录凭据。正式实验在新目录根据固定种子生成同一对请求，并核对两组轨迹摘要。
 - 新建临时目录解压，使用 WSL Linux 和 Python 3.12.16，限定本地验证进程在逻辑 CPU 1 上执行 `taskset -c 1 bash p4_validate.sh`。清单中 54 个文件及全部 62 项测试通过。模拟只在临时副本替换模型服务和硬件检查，关机始终为 dry-run。

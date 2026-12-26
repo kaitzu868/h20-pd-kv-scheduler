@@ -1,5 +1,7 @@
 # 单卡 H20 标定 · 2026-12-24
 
+> 归档复核命令在[独立运行目录](../../docs/reproduce.md)中执行。下方数据链接指向仓库内的历史测量结果。
+
 ## 如何选双卡起点
 
 建议双卡 NIXL 首轮用 64 路、每批 4096 tokens。先逐 token 对齐，再验证异常回收与实际链路。128 路留作容量压力对照。单卡数据不能推算四卡吞吐或证明 PD 分离收益。
@@ -46,11 +48,11 @@
 
 ### 本地证据
 
-[分组曲线](P1实测/H20.html) · 原始两批证据包（本地 `out/evidence-p1c64-p1c128.zip`） · [已验收结果](P1实测/single.csv) · [超时记录](P1实测/excluded.json) · [逐 token 核对](P1实测/smoke-checks.json)
+[分组曲线](H20.html) · 原始两批证据包（本地 `out/evidence-p1c64-p1c128.zip`） · [已验收结果](single.csv) · [超时记录](excluded.json) · [逐 token 核对](smoke-checks.json)
 
 主证据包 SHA-256 为 `6aa0881ade440c8c04dd36ac25b52219815e9c6c6ca19ed3356cabed32e7b772`。归档包含克隆前旧实例的 recheck-2158.log，仅用于历史排障。新实例运行结果以 p1c64 与 p1c128 各自的 worker 日志为准。
 
-补测原件（本地 `out/evidence-p1d128.zip`） · 补全预热输入的补测包（本地 `out/evidence-p1d128-complete.zip`） · [补测 CSV](P1实测/supplement/single.csv)
+补测原件（本地 `out/evidence-p1d128.zip`） · 补全预热输入的补测包（本地 `out/evidence-p1d128-complete.zip`） · [补测 CSV](supplement/single.csv)
 
 原件 SHA-256 为 `5990d51e7eb9f8a1f9adc3d8272176fe86a46d9bfc600817099560fa292573e8`。导出工具漏收预热输入，补全版仅增加 traces/smoke.json，已确认哈希与原 plan.json 一致，内容与 warm/trace.json 一致。原件保留。持有上述本地原始归档时，可在项目根目录复核。
 

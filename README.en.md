@@ -1,6 +1,6 @@
 # Disaggregated Prefill and KV-Aware Scheduling on Four H20 GPUs
 
-[简体中文](README.md) · **English**　|　[Architecture](docs/architecture.md) · [Scheduler](docs/scheduler.md) · [Measurements](实验记录/README.md) · [Reproduction](docs/reproduce.md)
+[简体中文](README.md) · **English**　|　[Architecture](docs/architecture.md) · [Scheduler](docs/scheduler.md) · [Measurements](results/README.md) · [Reproduction](docs/reproduce.md)
 
 How should four GPUs split prefill (P) and decode (D)? This repository implements open-loop SSE replay, KV reservations, bounded backfilling and local protection on vLLM V1 and NIXL. **Under the same bursty workload, 3P1D beat four colocated replicas by 7.2% in median goodput. With 2P2D, goodput fell by 22.8%.**
 
@@ -18,16 +18,16 @@ Each of four H20 96 GB GPUs runs one Qwen3-32B-FP8 replica with TP=1, BF16 KV an
 
 ![Initial goodput sweep across four layouts and short TTFT in the matched trials](assets/p3_layout_comparison.en.png)
 
-2P2D had the lowest time per output token. Yet **215 of 225 misses exceeded their first-token deadline during the dispatch-to-prefill-return interval alone**. This includes queueing, computation and control overhead. [Trials](实验记录/P3实测/trials.csv) · [Miss breakdown](实验记录/P3实测/overview.json) · [Methodology](docs/methodology.md)
+2P2D had the lowest time per output token. Yet **215 of 225 misses exceeded their first-token deadline during the dispatch-to-prefill-return interval alone**. This includes queueing, computation and control overhead. [Trials](results/p3_layout/trials.csv) · [Miss breakdown](results/p3_layout/overview.json) · [Methodology](docs/methodology.md)
 
 ## Keeping the other decode GPU available
 
-The [router](pd_router.py) reserves KV blocks before dispatch. If the head cannot fit, it scans up to eight subsequent requests. After 500 ms or four bypasses, local protection sets aside one decode GPU for the head. The other GPU can still take smaller requests.
+The [router](src/pd_router.py) reserves KV blocks before dispatch. If the head cannot fit, it scans up to eight subsequent requests. After 500 ms or four bypasses, local protection sets aside one decode GPU for the head. The other GPU can still take smaller requests.
 
 ![D1 protects the head while D0 accepts three short requests. Two now meet their deadline.](assets/p5_dispatch.en.svg)
 
-- [One decode GPU, 14 GiB](实验记录/P4实测/paired.csv)　Backfill with aging improved the short-request pass rate by **5.14 percentage points** over FIFO.
-- [Two decode GPUs, 8.5 GiB each](实验记录/P5实测/trials.csv)　Local protection reduced short queue P99 by **417 ms** and short TTFT P99 by **327 ms** versus global protection. The baseline without admission control still passed five more requests.
+- [One decode GPU, 14 GiB](results/p4_capacity/paired.csv)　Backfill with aging improved the short-request pass rate by **5.14 percentage points** over FIFO.
+- [Two decode GPUs, 8.5 GiB each](results/p5_locality/trials.csv)　Local protection reduced short queue P99 by **417 ms** and short TTFT P99 by **327 ms** versus global protection. The baseline without admission control still passed five more requests.
 
 These are median within-seed differences across four pairs. No backfills occurred in the full-capacity layout comparison. The gains cannot be added.
 
@@ -36,9 +36,9 @@ These are median within-seed differences across four pairs. No backfills occurre
 
 UCX logs showed CUDA IPC reads. Per-run NIXL and NVLink receive counters differed by at most 6 KiB per decode GPU. In a separate six-request Nsight Systems capture, 15,552 peer copies matched the expected 2.625 GiB of KV.
 
-![Four GPU timelines with a close-up of the 2 GiB segment](实验记录/P5实测/nsys.en.png)
+![Four GPU timelines with a close-up of the 2 GiB segment](results/p5_locality/nsys.en.png)
 
-[Per-process counts](实验记录/P5实测/nsys.csv) · [Two-GPU checks](实验记录/P2核对.json) · [Limitations](docs/methodology.md)
+[Per-process counts](results/p5_locality/nsys.csv) · [Two-GPU checks](results/p2_correctness/verification.json) · [Limitations](docs/methodology.md)
 
 </details>
 
@@ -50,7 +50,7 @@ Run from the repository root. The first command checks the published results acr
 python tools/check_results.py
 python -m pip install -r requirements.txt
 python -m unittest discover -v
-python rehearse.py out/queue-demo
+python src/rehearse.py out/queue-demo
 ```
 
-Use a fresh output directory. The rehearsal deliberately times out one sample per policy. [Source guide](docs/architecture.md) · [Reproduction](docs/reproduce.md) · [Detailed reports in Chinese](实验记录/README.md)
+Use a fresh output directory. The rehearsal deliberately times out one sample per policy. [Core](src/) · [Experiments](experiments/) · [Source guide](docs/architecture.md) · [Reproduction](docs/reproduce.md) · [Detailed reports in Chinese](results/README.md)

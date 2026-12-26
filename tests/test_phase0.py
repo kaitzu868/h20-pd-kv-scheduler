@@ -10,6 +10,7 @@ import httpx
 from audit import audit
 from bench import compare
 from h20 import LAYOUTS, model_check, worker
+import pd_router
 from pd_router import Router
 from replay import run
 from simulate import simulate
@@ -243,7 +244,7 @@ class HTTPTests(unittest.TestCase):
         self.assertEqual(manifest["trace_sha256"], json.loads(
             (self.out / "baseline" / "run.json").read_text())["trace_sha256"])
         self.assertEqual((self.out / "pd" / "source" / "pd_router.py").read_bytes(),
-                         (Path(__file__).resolve().parents[1] / "pd_router.py").read_bytes())
+                         Path(pd_router.__file__).read_bytes())
         record["tokens"][1] = 12
         path.write_text(json.dumps(record))
         self.assertEqual(compare(self.out / "baseline", self.out / "pd")["first"]["offset"], 1)

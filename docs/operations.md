@@ -1,6 +1,8 @@
 # 后台实验、断点恢复与关机保护
 
-实验管理器面向 Linux 单机，建议使用 Python 3.12。首次克隆请先按[复现指南](docs/reproduce.md)运行 CPU 预演。进程守护仅覆盖启动的批次，重启后请先核对收据。
+> 下文的脚本名相对独立运行目录。使用仓库源码时请先按[复现指南](reproduce.md)生成运行副本，或进入对应的离线包解压目录。
+
+实验管理器面向 Linux 单机，建议使用 Python 3.12。首次克隆请先按[复现指南](reproduce.md)运行 CPU 预演。进程守护仅覆盖启动的批次，重启后请先核对收据。
 
 ## 离线实验机演练
 
@@ -12,7 +14,7 @@ source ./activate-h20.sh
 python -m venv .client
 .client/bin/python -m pip install --no-index --find-links wheels -r requirements.txt
 .client/bin/python -m unittest -v
-.client/bin/python rehearse.py out/queue-demo
+.client/bin/python src/rehearse.py out/queue-demo
 python manage.py start demo offline --limit-sec 120
 python manage.py status demo
 cat runs/demo/progress.md
@@ -120,4 +122,4 @@ RUNNING 且 guard_alive=true 时继续原任务。INTERRUPTED 表示先前保护
 
 - runs/<批次>/progress.md 为动态进度，plan.json 为实验计划，history.jsonl 追加历次运行摘要，current 指向最近一次尝试。receipts/ 是各组完成凭据。
 - attempts/<尝试>/ 保存状态 JSON、保护日志、运行日志、版本、实际启动参数及每组结果。按组目录检查 before、after、audit.json、compare.json 和 result/。故障保留原始现场。中断时只承认已写入凭据并通过校验的结果。
-- 服务器数据与本地不会自动同步。回传归档后先验证哈希和收据，模拟与真机结果分别归档。共享表格与原始日志的区别见[实验索引](实验记录/README.md)。
+- 服务器数据与本地不会自动同步。回传归档后先验证哈希和收据，模拟与真机结果分别归档。共享表格与原始日志的区别见[实验索引](../results/README.md)。
