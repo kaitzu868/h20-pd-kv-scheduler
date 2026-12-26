@@ -67,6 +67,8 @@ def paired_results(phase, trials, before, after):
         check("P5 passes B0 / C0 / C1 / C2-G / C2-L",
               [sum(int(groups[s, p]["passed"]) for s in seeds)
                for p in ("B0", "C0", "C1", before, after)], [746, 739, 723, 721, 741])
+        check("P5 net passes by seed (sorted)", [int(b["passed"]) - int(a["passed"])
+                                                  for a, b in pairs], [18, 0, -1, 3])
         check("P5 median Goodput delta (req/s)", round(delta("goodput"), 4), 0.0125)
 
 
@@ -122,8 +124,11 @@ def transport(p4, p5):
     check("P5-C P2P GiB", sum(int(r["peer_bytes"]) for r in nsys) / 2**30, 2.625)
 
 
-def dispatch_figure(requests):
+def dispatch_figure(requests, english=False):
     """Render one matched queue episode. Marks are dispatch times, not TTFT."""
+    def tr(zh, en):
+        return en if english else zh
+
     head = "r000151"
     policies = ["C2-G", "C2-L"]
     start = float(requests["1101", "C2-L", head]["planned_ms"])
@@ -132,18 +137,21 @@ def dispatch_figure(requests):
                            and r["excluded_d"])
     check("Figure request IDs", jobs, [head, "r000153", "r000154", "r000155"])
     lines = ['<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="476" viewBox="0 0 1120 476">',
-             '<title>同一组请求在全局保护和单卡保护下的路由派发时间</title>',
-             '<rect width="1120" height="476" rx="16" fill="#f6f9fc"/>',
-             '<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#12283f">']
-    def label(x, y, text, size=17, color="#12283f", weight=400, anchor="start"):
+             tr('<title>同一组请求在全局保护和单卡保护下的路由派发时间</title>',
+                '<title>Paired dispatch times under global and local protection</title>'),
+             '<rect width="1120" height="476" fill="#ffffff"/>',
+             '<g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#1c376e">']
+    def label(x, y, text, size=17, color="#1c376e", weight=400, anchor="start"):
         lines.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" '
                      f'font-weight="{weight}" text-anchor="{anchor}">{text}</text>')
 
-    label(32, 42, "D1 为长请求留出空间，D0 继续接收短请求", 26, weight=700)
-    label(1088, 41, "P5  /  2P2D  /  SEED 1101", 16, "#48617d", 600, "end")
-    label(32, 79, "横轴从队首计划到达起算，线段从入队延伸至派发。", 16, "#48617d")
-    colors = ["#af4c21", "#00766c"]
-    for i, title in enumerate(["全局保护", "单卡保护"]):
+    label(560, 41, tr("D1 为长请求留出空间，D0 继续接收短请求",
+                      "D1 protects the queue head while D0 accepts short requests"),
+          25, weight=700, anchor="middle")
+    label(32, 79, tr("种子 1101  ·  从队首计划到达起算，线段表示排队时间。",
+                     "Seed 1101  ·  Time from planned head arrival. Lines show queue wait."), 16, "#48617d")
+    colors = ["#2e6eb3", "#098563"]
+    for i, title in enumerate([tr("全局保护", "Global"), tr("单卡保护", "Local")]):
         x = 756 + 170 * i
         lines.append(f'<circle cx="{x}" cy="73" r="6" fill="{colors[i]}"/>')
         label(x + 13, 79, title, 17, colors[i], 600)
@@ -152,14 +160,14 @@ def dispatch_figure(requests):
 
     for ms in range(0, 1800, 400):
         x = pos(start + ms)
-        lines.append(f'<path d="M{x} 128 V418" stroke="#d3dfea"/>')
+        lines.append(f'<path d="M{x} 128 V418" stroke="#d3dfea" stroke-dasharray="5 4"/>')
         label(x, 115, f"{ms} ms", 15, "#48617d", anchor="middle")
-    label(864, 115, "派发到", 15, "#48617d", anchor="middle")
+    label(864, 115, tr("派发到", "Target"), 15, "#48617d", anchor="middle")
     label(1036, 115, "TTFT", 15, "#48617d", anchor="end")
     for j, rid in enumerate(jobs):
         center = 164 + j * 72
         label(32, center + 6, rid, 18, weight=600)
-        label(129, center + 6, "队首" if not j else "回填", 16, "#48617d")
+        label(129, center + 6, tr("队首", "Head") if not j else tr("回填", "Backfill"), 16, "#48617d")
         for i, policy in enumerate(policies):
             r = requests["1101", policy, rid]
             end = float(r["dispatch_ms"])
@@ -171,13 +179,15 @@ def dispatch_figure(requests):
             label(864, y + 6, "D" + r["d"], 17, color, 600, "middle")
             label(1036, y + 6, f'{float(r["ttft_ms"]):,.0f} ms', 17, color, 600, "end")
         lines.append(f'<path d="M32 {center+36} H1088" stroke="#dae4ed"/>')
-    label(32, 450, "仅展示保护期内的三次回填。短请求首字门槛为 1,000 ms，r000154 虽提前派发，仍未达标。", 17, "#344e69")
+    label(560, 450, tr("仅展示保护期内的三次回填。短请求首字门槛为 1,000 ms，r000154 虽提前派发，仍未达标。",
+                       "Three backfills during protection. Despite earlier dispatch, r000154 missed the 1,000 ms short TTFT limit."),
+          17, "#344e69", anchor="middle")
     return "\n".join(lines + ["</g>", "</svg>", ""])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write-figure", action="store_true", help="regenerate assets/p5_dispatch.svg")
+    parser.add_argument("--write-figure", action="store_true", help="regenerate both dispatch figures")
     args = parser.parse_args()
     p3, p4, p5 = map(rows, (3, 4, 5))
     runs = p3 + p4 + p5
@@ -188,12 +198,14 @@ def main():
     paired_results(4, p4, "C1", "C2")
     paired_results(5, p5, "C2-G", "C2-L")
     transport(p4, p5)
-    figure = dispatch_figure(verify_events(p5))
-    if args.write_figure:
-        FIGURE.write_text(figure, encoding="utf8", newline="\n")
-    if FIGURE.read_text(encoding="utf8") != figure:
-        raise ValueError("Figure is out of date. Run with --write-figure.")
-    print("OK: checked-in results and dispatch figure agree")
+    requests = verify_events(p5)
+    for path, english in [(FIGURE, False), (FIGURE.with_suffix(".en.svg"), True)]:
+        figure = dispatch_figure(requests, english)
+        if args.write_figure:
+            path.write_text(figure, encoding="utf8", newline="\n")
+        if path.read_text(encoding="utf8") != figure:
+            raise ValueError(f"{path.name} is out of date. Run with --write-figure.")
+    print("OK: checked-in results and both dispatch figures agree")
 
 
 if __name__ == "__main__":

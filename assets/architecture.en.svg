@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="556" viewBox="0 0 1280 556">
+  <title>Request flow and KV transfers on four H20 GPUs</title>
+  <desc>Decode initiates a NIXL read from prefill. The router forwards metadata, never KV tensors.</desc>
+  <defs>
+    <marker id="ctrl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#2e6eb3" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="kv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#0f946e" d="M0 0L10 5L0 10Z"/></marker>
+  </defs>
+  <rect width="1280" height="556" fill="white"/>
+  <g font-family="DejaVu Sans, Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#1c376e" font-size="18">
+    <text x="640" y="39" font-size="28" font-weight="700">Prefill and Decode on Four H20 GPUs</text>
+    <text x="640" y="73" fill="#50637e">Qwen3-32B-FP8  |  2P2D  |  TP = 1  |  BF16 KV  |  vLLM V1 + NIXL</text>
+    <rect x="20" y="145" width="312" height="297" rx="18" stroke="#526c91" stroke-width="2.6" stroke-dasharray="10 6" fill="#f8fafe"/>
+    <rect x="488" y="145" width="770" height="297" rx="18" stroke="#1c376e" stroke-width="3" fill="#f1f6ff"/>
+    <g font-size="21" font-weight="700">
+      <text x="176" y="178">Host scheduler</text>
+      <text x="873" y="178">4 × H20 96 GB · NVLink full mesh</text>
+    </g>
+    <g stroke-width="2.3">
+      <rect x="38" y="196" width="276" height="104" rx="13" fill="#e9fcf5" stroke="#139773"/>
+      <rect x="38" y="313" width="276" height="112" rx="13" fill="#fffaeb" stroke="#df7900"/>
+      <rect x="510" y="196" width="250" height="229" rx="13" fill="white" stroke="#2e6eb3"/>
+      <rect x="985" y="196" width="250" height="229" rx="13" fill="white" stroke="#7446d7"/>
+    </g>
+    <g font-weight="700" font-size="20">
+      <text x="176" y="225" fill="#007455">Open-loop replay</text>
+      <text x="176" y="344" fill="#ac5300">KV admission</text>
+      <text x="635" y="230">Prefill pool</text>
+      <text x="1110" y="230" fill="#6330c4">Decode pool</text>
+    </g>
+    <g fill="#253850" font-size="17">
+      <text x="176" y="256">Scheduled arrivals</text>
+      <text x="176" y="282">SSE timing by length</text>
+      <text x="176" y="377">16 tokens per block</text>
+      <text x="176" y="404">Backfill and local protection</text>
+      <text x="635" y="268">P0  ·  GPU 0</text>
+      <text x="635" y="298">P1  ·  GPU 1</text>
+      <text x="1110" y="268">D0  ·  GPU 2</text>
+      <text x="1110" y="298">D1  ·  GPU 3</text>
+      <path d="M534 320H736 M1009 320H1211" stroke="#b1c7e6" stroke-width="1.5"/>
+      <text x="635" y="356">Compute prompt KV</text>
+      <text x="635" y="391">Hold until pull or expiry</text>
+      <text x="1110" y="356">Pull remote KV blocks</text>
+      <text x="1110" y="391">Generate output tokens</text>
+    </g>
+    <g stroke="#2e6eb3" stroke-width="2.8" fill="none" marker-end="url(#ctrl)">
+      <path d="M176 145V121H1110V144"/>
+      <path d="M332 263H508"/>
+      <path d="M510 363H334"/>
+      <path d="M985 263H762" stroke-dasharray="7 4"/>
+      <path d="M1110 442V494H176V444"/>
+    </g>
+    <path d="M760 363H983" stroke="#0f946e" stroke-width="5" marker-end="url(#kv)"/>
+    <g font-size="17" font-weight="700" fill="#235da0">
+      <text x="640" y="110">3  Forward request and KV metadata</text>
+      <text x="419" y="249">1  Request</text>
+      <text x="419" y="348">2  Metadata</text>
+      <text x="872" y="249">4  NIXL read</text>
+      <text x="872" y="348" fill="#007455">5  KV over NVLink</text>
+      <text x="872" y="395" fill="#007455" font-size="16">UCX CUDA IPC</text>
+      <text x="640" y="481">6  Stream tokens via SSE</text>
+    </g>
+    <text x="640" y="534" fill="#50637e" font-size="17">500 ms sampling interval   |   512 input tokens → 128 MiB KV   |   8,192 input tokens → 2 GiB KV</text>
+  </g>
+</svg>

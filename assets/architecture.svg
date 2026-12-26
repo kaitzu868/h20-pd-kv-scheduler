@@ -1,63 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="418" viewBox="0 0 1120 418">
-  <title>四卡 H20 的 2P2D 请求路径与 NIXL 拉取方向</title>
-  <desc>路由器先向 P 请求预填充，再向 D 转交元数据。D 向 P 发起读取，KV 经 NVLink 从 P 传到 D，D 通过 SSE 返回输出。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="556" viewBox="0 0 1280 556">
+  <title>四卡 H20 的请求路径与 KV 拉取</title>
+  <desc>D 通过 NIXL 发起读，KV 从 P 传到 D。路由器只转交 KV 元数据。</desc>
   <defs>
-    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#3462bd" d="M0 0L10 5L0 10Z"/></marker>
-    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#00766c" d="M0 0L10 5L0 10Z"/></marker>
-    <g id="gpu" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round">
-      <rect x="4" y="4" width="26" height="26" rx="5"/><rect x="11" y="11" width="12" height="12" rx="2"/>
-      <path d="M10 0V4M17 0V4M24 0V4M10 30V34M17 30V34M24 30V34M0 10H4M0 17H4M0 24H4M30 10H34M30 17H34M30 24H34"/>
-    </g>
+    <marker id="ctrl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#2e6eb3" d="M0 0L10 5L0 10Z"/></marker>
+    <marker id="kv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#0f946e" d="M0 0L10 5L0 10Z"/></marker>
   </defs>
-  <rect width="1120" height="418" rx="16" fill="#f5f8fc"/>
-  <g font-family="Segoe UI, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#12283f">
-    <text x="32" y="42" font-size="25" font-weight="700">一次请求如何跨卡完成推理</text>
-    <text x="1088" y="41" font-size="17" text-anchor="end" fill="#425d79">4 × H20  /  2P2D  /  TP = 1</text>
-    <g stroke="#3462bd" stroke-width="2.5" fill="none" marker-end="url(#blue)">
-      <path d="M167 132V87H964V132"/>
-      <path d="M309 176H427"/>
-      <path d="M427 236H309"/>
-      <path d="M964 278V316H167V278"/>
-      <path stroke-dasharray="6 4" d="M839 176H694"/>
+  <rect width="1280" height="556" fill="white"/>
+  <g font-family="DejaVu Sans, Arial, Microsoft YaHei, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#1c376e" font-size="18">
+    <text x="640" y="39" font-size="28" font-weight="700">四卡 H20 推理架构与 NIXL 拉取路径</text>
+    <text x="640" y="73" fill="#50637e">Qwen3-32B-FP8  |  2P2D  |  TP = 1  |  BF16 KV  |  vLLM V1 + NIXL</text>
+    <rect x="20" y="145" width="312" height="297" rx="18" stroke="#526c91" stroke-width="2.6" stroke-dasharray="10 6" fill="#f8fafe"/>
+    <rect x="488" y="145" width="770" height="297" rx="18" stroke="#1c376e" stroke-width="3" fill="#f1f6ff"/>
+    <g font-size="21" font-weight="700">
+      <text x="176" y="178">主机端调度</text>
+      <text x="873" y="178">4 × H20 96 GB · NVLink 全互联</text>
     </g>
-    <path stroke="#00766c" stroke-width="4" fill="none" marker-end="url(#teal)" d="M694 236H839"/>
-    <rect x="32" y="132" width="277" height="146" rx="12" fill="#142e4e"/>
-    <rect x="427" y="132" width="267" height="146" rx="12" fill="#fff" stroke="#adcbdf" stroke-width="1.5"/>
-    <rect x="839" y="132" width="249" height="146" rx="12" fill="#fff" stroke="#adcbdf" stroke-width="1.5"/>
-    <g fill="#2150a9" font-size="17" font-weight="600" text-anchor="middle">
-      <text x="560" y="78">③ 发送原请求和 KV 元数据</text>
-      <text x="368" y="165">① 发往 P</text>
-      <text x="368" y="225">② 元数据</text>
-      <text x="766" y="165">④ D 发起读取</text>
-      <text x="766" y="224" fill="#00766c">⑤ KV 经 NVLink</text>
-      <text x="766" y="261" fill="#00766c" font-size="15">UCX CUDA IPC</text>
-      <text x="560" y="306">⑥ SSE 返回输出 token</text>
+    <g stroke-width="2.3">
+      <rect x="38" y="196" width="276" height="104" rx="13" fill="#e9fcf5" stroke="#139773"/>
+      <rect x="38" y="313" width="276" height="112" rx="13" fill="#fffaeb" stroke="#df7900"/>
+      <rect x="510" y="196" width="250" height="229" rx="13" fill="white" stroke="#2e6eb3"/>
+      <rect x="985" y="196" width="250" height="229" rx="13" fill="white" stroke="#7446d7"/>
     </g>
-    <g fill="none" stroke="#83e3d1" stroke-width="2.5" stroke-linecap="round">
-      <path d="M61 172H75Q81 172 81 164V158H92M81 172V184H92"/>
-      <circle cx="57" cy="172" r="4"/><circle cx="96" cy="158" r="4"/><circle cx="96" cy="184" r="4"/>
+    <g font-weight="700" font-size="20">
+      <text x="176" y="225" fill="#007455">开环请求回放</text>
+      <text x="176" y="344" fill="#ac5300">KV 软预留与准入</text>
+      <text x="635" y="230">Prefill 预填充</text>
+      <text x="1110" y="230" fill="#6330c4">Decode 解码</text>
     </g>
-    <use href="#gpu" x="451" y="155" color="#00766c"/>
-    <use href="#gpu" x="861" y="155" color="#3462bd"/>
-    <g font-size="22" font-weight="700">
-      <text x="116" y="180" fill="#fff">开环回放与调度</text>
-      <text x="500" y="180">Prefill 预填充</text>
-      <text x="909" y="180">Decode 解码</text>
+    <g fill="#253850" font-size="17">
+      <text x="176" y="256">按计划时间发流</text>
+      <text x="176" y="282">SSE 计时与分长度 SLO</text>
+      <text x="176" y="377">按 16 个 token 一块记账</text>
+      <text x="176" y="404">有界回填与单卡保护</text>
+      <text x="635" y="268">P0  ·  GPU 0</text>
+      <text x="635" y="298">P1  ·  GPU 1</text>
+      <text x="1110" y="268">D0  ·  GPU 2</text>
+      <text x="1110" y="298">D1  ·  GPU 3</text>
+      <path d="M534 320H736 M1009 320H1211" stroke="#b1c7e6" stroke-width="1.5"/>
+      <text x="635" y="356">计算并暂存输入 KV</text>
+      <text x="635" y="391">等待 D 拉取或租约到期</text>
+      <text x="1110" y="356">拉取远端 KV 块</text>
+      <text x="1110" y="391">逐 token 生成</text>
     </g>
-    <g font-size="17" fill="#344e69">
-      <text x="56" y="218" fill="#e6f0fc">选择 P / D，预留 KV 额度</text>
-      <text x="56" y="249" fill="#e6f0fc">有界回填与单卡老化保护</text>
-      <text x="452" y="218">P0 或 P1 · GPU 0 / 1</text>
-      <text x="452" y="249">计算并暂存输入 KV</text>
-      <text x="862" y="218">D0 或 D1 · GPU 2 / 3</text>
-      <text x="862" y="249">NIXL 拉取后逐步生成</text>
+    <g stroke="#2e6eb3" stroke-width="2.8" fill="none" marker-end="url(#ctrl)">
+      <path d="M176 145V121H1110V144"/>
+      <path d="M332 263H508"/>
+      <path d="M510 363H334"/>
+      <path d="M985 263H762" stroke-dasharray="7 4"/>
+      <path d="M1110 442V494H176V444"/>
     </g>
-    <rect x="32" y="345" width="1056" height="53" rx="9" fill="#e4edf7"/>
-    <path d="M54 372H63L69 360L77 383L83 372H95" fill="none" stroke="#3462bd" stroke-width="2.5" stroke-linejoin="round"/>
-    <text x="110" y="378" font-size="17" font-weight="600">独立采样 · 500 ms</text>
-    <text x="305" y="378" font-size="17">路由预留与引擎 KV 水位</text>
-    <path d="M556 358V385" stroke="#adbed3"/>
-    <text x="587" y="378" font-size="17" font-weight="600">链路核验</text>
-    <text x="690" y="378" font-size="17">NIXL 字节量、NVLink 计数和 Nsight 时间线</text>
+    <path d="M760 363H983" stroke="#0f946e" stroke-width="5" marker-end="url(#kv)"/>
+    <g font-size="17" font-weight="700" fill="#235da0">
+      <text x="640" y="110">3  转交原请求和 KV 元数据</text>
+      <text x="419" y="249">1  发送请求</text>
+      <text x="419" y="348">2  KV 元数据</text>
+      <text x="872" y="249">4  D 发起读取</text>
+      <text x="872" y="348" fill="#007455">5  KV 经 NVLink</text>
+      <text x="872" y="395" fill="#007455" font-size="16">UCX CUDA IPC</text>
+      <text x="640" y="481">6  SSE 流式返回输出</text>
+    </g>
+    <text x="640" y="534" fill="#50637e" font-size="17">独立采样间隔 500 ms   |   短输入 512 tokens 对应 128 MiB KV   |   长输入 8,192 tokens 对应 2 GiB KV</text>
   </g>
 </svg>

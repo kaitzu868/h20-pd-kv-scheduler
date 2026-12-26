@@ -26,7 +26,7 @@ P4 有一条准入超时，计入发出数和 SLO 分母。P1、P2、预热、�
 
 ## 如何重算
 
-在仓库根目录运行 `python tools/check_results.py`。脚本基于已提交的 CSV 和 JSON，检查组数、P3 布局比值、P4/P5 配对结果和传输量。对 P5 正式组的 5,120 条请求还会重算达标数与短请求 P99，逐次校验回填时被保护的 D。执行 `python tools/check_results.py --write-figure` 可重绘[派发图](../assets/p5_dispatch.svg)。
+在仓库根目录运行 `python tools/check_results.py`。脚本基于已提交的 CSV 和 JSON，检查组数、P3 布局比值、P4/P5 配对结果和传输量。对 P5 正式组的 5,120 条请求还会重算达标数与短请求 P99，逐次校验回填时被保护的 D。执行 `python tools/check_results.py --write-figure` 可重绘中英两版[派发图](../assets/p5_dispatch.svg)。安装 Matplotlib 后，运行 [`python tools/plot_results.py`](../tools/plot_results.py) 可用仓库内的表格重绘 P3、P4、P5 的中英文对照图。只需英文图时可加 `--lang en`，无需中文字体。
 
 - **追踪一条请求**　按 `seed + policy + id` 连接 P5 请求记录。用 `backfill_for` 查队首，用 `excluded_d` 和 `d` 对照保护卡和实际派发卡。按同种子的 `C2-G` 与 `C2-L` 比较时，先核对两组的 `trace_sha`。
 - **解释一次未达标**　比较 `planned_ms`、`dispatch_ms`、`first_ms`。TTFT 包含迟发和路由等待，路由排队只占其中一段。500 ms 采样不能排除更短的尖峰。
