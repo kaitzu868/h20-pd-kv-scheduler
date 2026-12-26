@@ -108,7 +108,8 @@ async def run(trace, params, directory, transport=None, metrics_transport=None):
     # Materialize before starting the timer. Keep traces bounded on small clients.
     prompts = {row["id"]: tokens(row) for row in trace["requests"]}
     waiting = AdmissionQueue(router, params.get("backfill", False), params.get("scan", 8),
-                             params.get("bypass_limit", 4), params.get("aging_ms", 500))
+                             params.get("bypass_limit", 4), params.get("aging_ms", 500),
+                             global_protect=params.get("global_protect", False))
     results = []
     changed = asyncio.Event()
     halt = asyncio.Event()

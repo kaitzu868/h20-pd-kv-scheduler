@@ -96,8 +96,9 @@ def evaluate(source,out):
         for name,digest in plan["files"].items():
             require(name in p4.FILES and c.digest(Path(temp)/name)==digest, "source "+name)
         expected=c.recipe("p4",[],1,4096,plan["model"])
-        # Keep the run's original supervisor after the local shutdown compatibility fix.
-        expected["files"]["manage.py"]=plan["files"]["manage.py"]
+        # Compare against the verified source set shipped with this historical run.
+        require(set(expected["files"]) == set(plan["files"]), "source manifest changed")
+        expected["files"] = plan["files"]
         require(plan==expected,"plan changed")
         require(c.accepted(root,plan["tasks"][0],c.fingerprint(plan)), "receipts")
         folder=root/"attempts"/c.read(root/"current").strip()

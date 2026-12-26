@@ -67,7 +67,7 @@ def update(root, folder, data):
     lines = [f"# 实验进度 · {root.name}", "",
              f"本次运行 {folder.name}，状态 {data['state']}，更新 {data['updated']}。",
              f"任务进度 {len(data['done'])}/{data['total']}，当前步骤 {data['stage']} {data['task']}。",
-             f"本次使用 {data['gpus']} 张 GPU，已运行 {data['elapsed_s']} 秒。", "",
+             f"本次已用 {data['elapsed_s']} 秒。", "",
              f"关机保护 {data['power']}，总时限 {data['limit_s']} 秒，"
              f"无进展时限 {data['idle_s']} 秒。", "",
              f"日志目录 attempts/{folder.name}/，历史记录 history.jsonl。", "",
@@ -188,7 +188,7 @@ def supervise(root, name, fd):
             if (folder / "live.json").exists():
                 live = load(folder / "live.json")
             watch = folder
-            if live.get("substage") in ("calibrate", "coarse", "fine", "pilot"):
+            if live.get("substage") in ("calibrate", "coarse", "fine", "pilot", "locality"):
                 watch = root/"stages"/live["substage"]/"attempts"/name
                 if (watch.parent.parent/"plan.json").exists():
                     sub = watch.parent.parent
@@ -237,7 +237,7 @@ def supervise(root, name, fd):
             record(result)
             note(root, "end", attempt=name, result=result, done=sorted(valid),
                  elapsed_s=state["elapsed_s"])
-            if plan["preset"] in ("p3", "p4"):
+            if plan["preset"] in ("p3", "p4", "p5"):
                 try:
                     from p3 import archive
                     archive(root, name)
@@ -270,7 +270,7 @@ def supervise(root, name, fd):
 def launch(root, a):
     with lock() as handle:
         if a.action == "start":
-            plan = recipe(a.preset, a.traces or ([] if a.preset in ("coarse", "fine", "p3", "p4") else
+            plan = recipe(a.preset, a.traces or ([] if a.preset in ("coarse", "fine", "p3", "p4", "p5") else
                           ["smoke"] if a.preset in ("pair", "paircheck") else
                           ["smoke", "short", "long"] if a.preset == "single" else ["mixed"]),
                           a.repeat, a.batch, str(Path(a.model).resolve()),
@@ -285,10 +285,11 @@ def launch(root, a):
                 print("Already complete and verified. No launch or power action.")
                 return
         armed(a.poweroff_host, plan)
-        if plan["preset"]=="p4":
+        if plan["preset"] in ("p4", "p5"):
+            ceiling = 2400 if plan["preset"] == "p4" else 4050
             spent = sum(load(p)["elapsed_s"] for p in (root/"attempts").glob("*/status.json"))
-            if spent + a.limit_sec > 2400:
-                raise ValueError(f"P4 limit exceeds 2400s cumulative; recorded {spent:.1f}s so far")
+            if spent + a.limit_sec > ceiling:
+                raise ValueError(f"Run limit exceeds {ceiling}s cumulative; recorded {spent:.1f}s so far")
         if a.action == "start":
             root.mkdir(parents=True, exist_ok=False)
             (root / "receipts").mkdir()

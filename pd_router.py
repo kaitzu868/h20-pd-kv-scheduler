@@ -160,11 +160,16 @@ class Pending:
     blocked: float | None = None
     bypasses: int = 0
     target: int | None = None
+    global_hold: bool = False
 
 
 class AdmissionQueue:
     """Only the selected coroutine may reserve. No await between choice and commit."""
-    def __init__(self, router, backfill=False, scan=8, bypass_limit=4, aging_ms=500):
+    def __init__(self, router, backfill=False, scan=8, bypass_limit=4, aging_ms=500,
+                 global_protect=False):
+        if global_protect and not backfill:
+            raise ValueError("global protection requires backfill")
+        self.global_protect = global_protect
         if min(scan, bypass_limit, aging_ms) <= 0 or (backfill and not router.admission):
             raise ValueError("backfill requires admission and positive limits")
         self.router, self.enabled = router, backfill
@@ -185,6 +190,8 @@ class AdmissionQueue:
         if entry is not None:
             delay = 0 if entry.blocked is None else now - entry.blocked
             self.blocked_ms += delay
+            if entry.global_hold:
+                result["global_hold"] = True
             result.update(hol_ms=delay, bypasses=entry.bypasses, protected_d=entry.target,
                           queue_wait_ms=now-entry.entered)
 
@@ -202,6 +209,11 @@ class AdmissionQueue:
             if any(n >= head.blocks for n in free.values()):
                 return None  # A newly freed worker goes to the head first.
             if free and (head.bypasses >= self.limit or now - head.entered >= self.age):
+                if self.global_protect:
+                    if not head.global_hold:
+                        self.protections += 1
+                        head.global_hold = True
+                    return None
                 if head.target not in free:
                     head.target = max(free, key=free.get)
                     self.protections += 1

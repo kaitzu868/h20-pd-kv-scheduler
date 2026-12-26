@@ -11,6 +11,7 @@ import shutil
 import statistics
 import subprocess as sp
 import sys
+import time
 import zipfile
 
 import audit
@@ -200,6 +201,9 @@ def choose_layout(rows):
 
 
 def stage_plan(plan, stage, selection):
+    if plan["preset"] == "p5":
+        from p5 import stage_plan as locality_plan
+        return locality_plan(plan)
     if plan["preset"] == "p4":
         from p4 import stage_plan as limited_plan
         return limited_plan(plan)
@@ -229,6 +233,9 @@ def verified_stage(root, stage, summary):
     folder = root/"stages"/stage
     sub = c.load(folder/"plan.json")
     fp = c.fingerprint(sub)
+    if stage == "locality":
+        from p5 import verify
+        return verify(folder, sub, summary)
     if stage == "pilot":
         from p4 import verify
         return verify(folder, sub, summary)
@@ -237,6 +244,9 @@ def verified_stage(root, stage, summary):
 
 
 def summarize(root, sub, dest):
+    if sub.get("p3_stage") == "locality":
+        from p5 import summarize as locality_summary
+        return locality_summary(root,sub,dest)
     if sub.get("p3_stage") == "pilot":
         from p4 import summarize as limited_summary
         return limited_summary(root,sub,dest)
@@ -282,6 +292,7 @@ def summarize(root, sub, dest):
 
 
 def execute_suite(root, attempt, plan):
+    started = time.monotonic()
     parent = root/"attempts"/attempt
     c.write(parent/"live.json",dict(stage="preflight",task="",activity="",time=c.utc()))
     preflight(parent,plan)
@@ -313,6 +324,9 @@ def execute_suite(root, attempt, plan):
         selection.update(summary["selection"])
         c.write(parent/"selection.json",selection)
         print(stage,summary["groups"],selection,flush=True)
+    if plan["preset"] == "p5":
+        from p5_profile import maybe_capture
+        maybe_capture(parent, sub, selection, started)
     c.write(parent/"live.json",dict(stage="finished",task="",activity="",time=c.utc()))
 
 
@@ -321,13 +335,13 @@ def archive(root, attempt):
     status = c.load(folder/"status.json")
     require(status["state"] not in ("RUNNING","STARTING"), "still running")
     plan = c.load(root/"plan.json")
-    require(plan["preset"] in ("p3","p4"),"not a P3/P4 run")
+    require(plan["preset"] in ("p3","p4","p5"),"not a P3/P4/P5 run")
     if status["state"]=="DONE":
         require(all(c.accepted(root,t,c.fingerprint(plan)) for t in plan["tasks"]), "invalid final receipt")
     dest = BASE/f"evidence-{root.name}-{attempt}.zip"
     tmp = dest.with_suffix(".tmp")
     with zipfile.ZipFile(tmp,"w",zipfile.ZIP_DEFLATED,compresslevel=2) as z:
-        for name in [*c.SOURCES,*EXTRA,*(["p4.py","p4.sh"] if plan["preset"]=="p4" else [])]:
+        for name in plan["files"]:
             z.write(BASE/name,name)
         for p in sorted(root.rglob("*")):
             if p.is_file() and not p.is_symlink() and not p.name.endswith(".tmp"):
@@ -366,6 +380,6 @@ if __name__=="__main__":
                 archive(root,c.read(root/"current").strip())
         else:
             plan = c.load(root/"plan.json")
-            require(plan["preset"] in ("p3","p4"),"expected p3/p4")
+            require(plan["preset"] in ("p3","p4","p5"),"expected p3/p4/p5")
             require(all(c.accepted(root,t,c.fingerprint(plan)) for t in plan["tasks"]), "incomplete P3")
             print("P3 receipts verified",root.name)

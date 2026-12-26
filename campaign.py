@@ -22,8 +22,9 @@ SOURCES = ("campaign.py", "manage.py", "h20.py", "audit.py", "bench.py",
            "pd_router.py", "replay.py", "simulate.py", "workload.py", "sampling.py", "funnel.py",
            "report.py")
 POLICIES = {"shortest": ("shortest", False), "route": ("kv", False),
-            "admit": ("shortest", True), "both": ("kv", True), "backfill": ("kv", True)}
-PRESETS = ("offline", "single", "pair", "paircheck", "four", "tp2", "calibrate", "coarse", "fine", "p3", "p4")
+            "admit": ("shortest", True), "both": ("kv", True), "backfill": ("kv", True),
+            "global_backfill": ("kv", True)}
+PRESETS = ("offline", "single", "pair", "paircheck", "four", "tp2", "calibrate", "coarse", "fine", "p3", "p4", "p5")
 
 
 def utc():
@@ -61,6 +62,9 @@ def recipe(preset, traces, repeat, batch, model, reference=None, config=None):
         raise ValueError("invalid preset or repeat")
     config = config or dict(seqs=64, kv_gib=0, base_rps=None, winner=None, multi=None,
                             critical_pct=100, long_prompt=8192, c2=False)
+    if preset == "p5":
+        from p5 import suite
+        return suite(traces, repeat, batch, model, reference, config)
     if preset == "p4":
         from p4 import suite
         return suite(traces, repeat, batch, model, reference, config)
@@ -154,7 +158,8 @@ def check_run(task, path, trace):
                  and ids == {r["id"] for r in trace["requests"]}
                  and load(path / "trace.json") == trace and load(path / "run.json")["end_utc"]
                  and load(path / "params.json")["policy"] == POLICIES[task["variant"]][0]
-                 and load(path / "params.json").get("backfill", False) == (task["variant"] == "backfill")
+                 and load(path / "params.json").get("backfill", False) == (task["variant"] in ("backfill","global_backfill"))
+                 and load(path / "params.json").get("global_protect", False) == (task["variant"] == "global_backfill")
                  and load(path / "params.json")["admission"] == POLICIES[task["variant"]][1])
         if task["trace"] == "smoke" and stats["states"] != {"ok": count}:
             valid = False
@@ -268,15 +273,17 @@ def run_client(client, trace, dest, variant, args):
     cmd = [client, "bench.py", "run", trace, str(dest), *args, "--policy", policy]
     if admission:
         cmd.append("--admission")
-    if variant == "backfill":
+    if variant in ("backfill", "global_backfill"):
         cmd.append("--backfill")
+    if variant == "global_backfill":
+        cmd.append("--global-protect")
     print("EXEC", *cmd, flush=True)
     sp.run(cmd, check=True)
 
 
 def execute(root, attempt, parent=None):
     plan = load(root / "plan.json")
-    if plan["preset"] in ("p3", "p4"):
+    if plan["preset"] in ("p3", "p4", "p5"):
         from p3 import execute_suite
         return execute_suite(root, attempt, plan)
     fp = fingerprint(plan)
@@ -329,6 +336,9 @@ def execute(root, attempt, parent=None):
                 if plan.get("p3_stage") == "pilot":
                     from p4 import check_capacity
                     check_capacity(args)
+                if plan.get("p3_stage") == "locality":
+                    from p5 import check_capacity
+                    check_capacity(args, plan)
                 if parent:
                     args += ["--timeout-ms", "180000"]
                 step("warmup", layout)
@@ -340,12 +350,15 @@ def execute(root, attempt, parent=None):
                     step("edge-check", layout)
                     probe_routes(layout, group, client, args)
             for task in [t for t in remaining if t["layout"] == layout]:
-                if plan.get("p3_stage") == "pilot" and not task["probe"]:
-                    from p4 import gate
+                if plan.get("p3_stage") in ("pilot", "locality") and not task["probe"]:
+                    if plan["p3_stage"] == "locality":
+                        from p5 import gate
+                    else:
+                        from p4 import gate
                     decision = gate(root, plan)
                     write(folder/"gate.json",decision)
                     if not decision["proceed"]:
-                        print("P4 PROBE_ONLY", decision, flush=True)
+                        print(plan["p3_stage"], "PROBE_ONLY", decision, flush=True)
                         break
                 name = task["id"]
                 dest = folder / name

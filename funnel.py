@@ -8,7 +8,7 @@ LOADS = (50, 80, 100, 120)
 
 def options(parser):
     parser.add_argument("--seqs", type=int, choices=[64, 128, 256], default=64)
-    parser.add_argument("--kv-gib", type=int, choices=[0, 16, 24], default=0)
+    parser.add_argument("--kv-gib", type=int, choices=[0, 8, 16, 24], default=0)
     parser.add_argument("--base-rps", type=float, help="measured mixed sustainable request rate")
     parser.add_argument("--winner", choices=[*MULTI, "3p1d"])
     parser.add_argument("--multi", choices=MULTI, help="additional layout when 3p1d wins")

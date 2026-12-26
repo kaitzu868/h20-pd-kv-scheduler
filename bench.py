@@ -72,6 +72,7 @@ def main():
     run.add_argument("--block-size", type=int, default=16)
     run.add_argument("--policy", choices=["round_robin", "shortest", "kv"], default="shortest")
     run.add_argument("--admission", action="store_true")
+    run.add_argument("--global-protect", action="store_true")
     run.add_argument("--backfill", action="store_true")
     run.add_argument("--scan", type=int, default=8)
     run.add_argument("--bypass-limit", type=int, default=4)
@@ -107,6 +108,8 @@ def main():
         import replay
         if a.sample_ms < 0 or a.sample_timeout_ms <= 0 or (a.sample_ms and a.sample_timeout_ms >= a.sample_ms):
             cli.error("use 0 to disable sampling or a positive timeout shorter than the period")
+        if a.global_protect and not a.backfill:
+            cli.error("--global-protect requires --backfill")
         if a.backfill and (not a.admission or a.policy != "kv"):
             cli.error("C2 needs --policy kv --admission --backfill")
         if min(a.scan, a.bypass_limit, a.aging_ms) <= 0:

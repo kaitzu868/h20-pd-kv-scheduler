@@ -26,7 +26,7 @@ def worker(layout, index, model, help_text=None, batch=4096, seqs=64, kv_gib=0):
     if not 0 <= index < len(roles):
         raise ValueError("invalid worker index")
     role = roles[index]
-    if seqs not in (64, 128, 256) or kv_gib not in (0, 14, 16, 24):
+    if seqs not in (64, 128, 256) or kv_gib not in (0, 8, 8.5, 14, 16, 24):
         raise ValueError("unsupported concurrency or KV quota")
     tp = 2 if layout.startswith("tp2") else 1
     env = dict(CUDA_VISIBLE_DEVICES=",".join(str(index * tp + i) for i in range(tp)),
@@ -42,7 +42,7 @@ def worker(layout, index, model, help_text=None, batch=4096, seqs=64, kv_gib=0):
            "--max-model-len", "16384", "--max-num-batched-tokens", str(batch),
            "--max-num-seqs", str(seqs), "--enable-chunked-prefill", negative]
     # Change capacity only on decode-capable workers. Keep P unchanged.
-    cmd += (["--kv-cache-memory-bytes", str(kv_gib * 2**30)] if kv_gib and role != "P"
+    cmd += (["--kv-cache-memory-bytes", str(int(kv_gib * 2**30))] if kv_gib and role != "P"
             else ["--gpu-memory-utilization", "0.90"])
     if role != "M":
         env.update(VLLM_NIXL_SIDE_CHANNEL_HOST="127.0.0.1",
@@ -216,7 +216,7 @@ def main():
     parser.add_argument("--out", type=Path)
     parser.add_argument("--batch", type=int, choices=[2048, 4096, 8192], default=4096)
     parser.add_argument("--seqs", type=int, choices=[64, 128, 256], default=64)
-    parser.add_argument("--kv-gib", type=int, choices=[0, 14, 16, 24], default=0)
+    parser.add_argument("--kv-gib", type=float, choices=[0, 8, 8.5, 14, 16, 24], default=0)
     a = parser.parse_args()
     if a.action == "plan":
         for i in range(len(LAYOUTS[a.layout])):

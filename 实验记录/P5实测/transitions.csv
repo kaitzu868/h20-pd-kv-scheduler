@@ -1,0 +1,9 @@
+﻿seed,kind,both_pass,both_miss,global_only,local_only,net
+1101,short,118,59,7,21,14
+1101,long,39,6,1,5,4
+1202,short,133,58,6,7,1
+1202,long,46,3,2,1,-1
+1303,short,131,59,7,8,1
+1303,long,41,6,3,1,-2
+1404,short,130,57,9,9,0
+1404,long,48,0,0,3,3

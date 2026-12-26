@@ -6,7 +6,7 @@ import campaign as c
 import p3
 
 
-def build(limited=False, target_name=None):
+def build(limited=False, target_name=None, locality=False):
     base=c.BASE
     out=base/"out"
     out.mkdir(exist_ok=True)
@@ -21,6 +21,9 @@ def build(limited=False, target_name=None):
     if limited:
         paths += ["p4.py","p4.sh","p4_estimate.py","p4_rehearse.py","test_p4.py",
                   "p4_validate.sh","受限KV开机与验收.md"]
+    if locality:
+        paths += ["p5.py","p5.sh","p5_profile.py","test_p5.py","p5_rehearse.py",
+                  "p5_validate.sh","P5开卡与验收.md"]
     wheels=sorted((base/"wheels").glob("*-none-any.whl"))
     if not wheels:
         wheels=sorted((out/"wheels").glob("*-none-any.whl"))
@@ -52,5 +55,9 @@ if __name__=="__main__":
     import argparse
     parser=argparse.ArgumentParser()
     parser.add_argument("--p4",action="store_true")
+    parser.add_argument("--p5",action="store_true")
     args=parser.parse_args()
-    build(args.p4,"H20-P4-ready-v2.zip" if args.p4 else None)
+    if args.p5:
+        build(True,"H20-P5-ready.zip",True)
+    else:
+        build(args.p4,"H20-P4-ready-v2.zip" if args.p4 else None)
