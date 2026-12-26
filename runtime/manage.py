@@ -67,7 +67,7 @@ def update(root, folder, data):
     lines = [f"# 实验进度 · {root.name}", "",
              f"本次运行 {folder.name}，状态 {data['state']}，更新 {data['updated']}。",
              f"任务进度 {len(data['done'])}/{data['total']}，当前步骤 {data['stage']} {data['task']}。",
-             f"本次已用 {data['elapsed_s']} 秒。", "",
+             f"本次使用 {data['gpus']} 张 GPU，已运行 {data['elapsed_s']} 秒。", "",
              f"关机保护 {data['power']}，总时限 {data['limit_s']} 秒，"
              f"无进展时限 {data['idle_s']} 秒。", "",
              f"日志目录 attempts/{folder.name}/，历史记录 history.jsonl。", "",
