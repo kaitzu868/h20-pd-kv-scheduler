@@ -32,14 +32,11 @@ Qwen3-14B BF16 用于可选联调，已经有 32B FP8 权重时可以直接从�
 
 数据来源为 Qwen 官方的 [14B 配置](https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json)、[14B 权重索引](https://huggingface.co/Qwen/Qwen3-14B/blob/main/model.safetensors.index.json)、[32B 配置](https://huggingface.co/Qwen/Qwen3-32B/blob/main/config.json)和 [32B 权重索引](https://huggingface.co/Qwen/Qwen3-32B/blob/main/model.safetensors.index.json)。
 
-## 先做什么
+## 验证顺序
 
-1. **本地先做请求回放和调度器。** 固定请求到达时间、提示词、输出上限和随机种子。用模拟后端覆盖正常结束、重复回调、取消、传输超时和实例重启。保留每个请求的 ID、分派目标、事件时间和预算变化。
-2. **先开两卡验收传输。** 在目标机器查看 `nvidia-smi topo -m`，测试 P2P 可达性及实测带宽。固定 vLLM、CUDA、NIXL 和 UCX 版本。先用 NixlConnector 跑通 1P1D，开启 `UCX_PROTO_INFO=y` 确认 KV 数据路径，检查是否回退到 TCP。看到 cuda_ipc 还需结合拓扑和计数器判断是否经过 NVLink。用固定输入、贪心解码对照混布，核查首 token、续写和取消行为，确认有真实 KV 传输。若平台只能整机租，先在其中两张卡完成这一步。
-3. **四卡跑基线，再打开自己的策略。** 先测混布与静态 PD 失效的负载区间。保留相同连接器与卡数，逐一加入路由和准入。若实际瓶颈是 Prefill 算力或传输，优先解释原因。
-4. **有余力再加一个变量。** 优先跑 32B TP=2 验证。若重点投 KV 传输方向，则改做 MooncakeConnector 对照，记录它实际使用的传输方式。其默认协议为 RDMA，租卡前确认设备和容器权限。两个后端走不同链路时，不能把性能差异全归给软件。
-
-参考 [vLLM 的 NIXL 指南](https://docs.vllm.ai/en/stable/features/nixl_connector_usage/)和 [MooncakeConnector 指南](https://docs.vllm.ai/en/stable/features/mooncake_connector_usage/)。NIXL 指南已将 kv_both 标为弃用。第一版用固定 producer 和 consumer 角色，分别启动不同布局。切换路由耗时、等待旧请求结束耗时、实例恢复服务耗时应单独测量。
+1. 固定到达时刻、提示词、输出上限和随机种子，按请求 ID 核对调度事件与 KV 释放。
+2. 在 1P1D 下检查 P2P 可达性，用 UCX 协议日志、拓扑和硬件计数交叉核对传输路径。固定输入和贪心解码，验证输出、取消及超时回收。
+3. 以四副本混布为基线，先比较静态 PD 布局，再固定布局比较选路、准入与回填。切换连接器或并行度需单独对照。
 
 ## 自己实现的核心
 

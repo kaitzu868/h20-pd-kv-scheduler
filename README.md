@@ -42,15 +42,8 @@ UCX 日志记录 CUDA IPC 读取。逐组逐 D 核对 NIXL 与 NVLink 接收计�
 
 </details>
 
-## 无 GPU 快速复核
+## 复核实测结果
 
-在仓库根目录运行。第一条只需 Python 3.10+ 标准库，核对四卡实验的 **139 组、27,096 条发出请求**及主要结论。完整测试使用 Linux。
+运行 `python tools/check_results.py`，从已发布的表格复算 **139 组四卡实验、27,096 条请求**的达标数、策略差异和传输量。只需 Python 3.10 及以上版本的标准库。
 
-```bash
-python tools/check_results.py
-python -m pip install -r requirements.txt
-python -m unittest discover -v
-python src/rehearse.py out/queue-demo
-```
-
-预演需要新输出目录，每种策略故意触发一次采样超时。[源码](src/) · [实验脚本](experiments/) · [代码导览](docs/architecture.md) · [实验索引与逐组数据](results/README.md) · [运行与恢复](docs/operations.md)
+[核心源码](src/) · [实验脚本](experiments/) · [逐组数据](results/README.md) · [统计口径](docs/methodology.md) · [复现指南](docs/reproduce.md)

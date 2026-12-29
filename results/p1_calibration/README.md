@@ -41,16 +41,15 @@
 
 ### 运行与读数口径
 
-- 新克隆实例的 H20 尾号 bbe3，驱动恢复状态为 None。模型 16 个文件 SHA-256 核验通过。vLLM 0.35.0、PyTorch 2.14.0+cu130、Qwen3-32B-FP8、TP=1、BF16 计算、KV dtype auto、显存利用率 0.90、最大上下文 16,384、分块预填充、关闭前缀缓存。两批都设置 `VLLM_DISABLED_KERNELS=FlashInferFp8DeepGEMMDynamicBlockScaledKernel`，日志确认 256 个线性层选择 `DeepGemmFp8BlockScaledMMKernel`。
+- 使用单张 H20。模型 16 个文件 SHA-256 核验通过。vLLM 0.35.0、PyTorch 2.14.0+cu130、Qwen3-32B-FP8、TP=1、BF16 计算、KV dtype auto、显存利用率 0.90、最大上下文 16,384、分块预填充、关闭前缀缓存。两批都设置 `VLLM_DISABLED_KERNELS=FlashInferFp8DeepGEMMDynamicBlockScaledKernel`，日志确认 256 个线性层选择 `DeepGemmFp8BlockScaledMMKernel`。
 - 短请求为 512 输入、256 输出，长请求为 8192 输入、128 输出。使用固定种子的合成 token。混合组 80% 短、20% 长，持续发流 20 秒。突发组在 1 秒内均匀发出请求。总耗时包括排空。64 路先跑高压再跑突发，128 路把最高压力组放在最后。每档各做一次，未随机化顺序，适用于标定。
 - 首字从预定到达时间计，短请求上限 1 秒、长请求 4 秒。逐 token 平均间隔上限均为 80 毫秒。两项同时通过才计入 Goodput。P99 取最近秩，少于 100 条时等于最大值。500 毫秒采样可能漏掉更短的尖峰。抢占数取前后引擎累计计数器之差。
-- 克隆实例工作目录为 `/root/autodl-tmp/h20-p1-preflight`。模型在 `/root/autodl-tmp/models/Qwen3-32B-FP8`。接入双卡前先核对数据盘复制状态、GPU 型号、P2P 和拓扑。保存当前两档目录和日志。
 
-### 本地证据
+### 原始归档校验
 
 [分组曲线](H20.html) · 原始两批证据包（本地 `out/evidence-p1c64-p1c128.zip`） · [已验收结果](single.csv) · [超时记录](excluded.json) · [逐 token 核对](smoke-checks.json)
 
-主证据包 SHA-256 为 `6aa0881ade440c8c04dd36ac25b52219815e9c6c6ca19ed3356cabed32e7b772`。归档包含克隆前旧实例的 recheck-2158.log，仅用于历史排障。新实例运行结果以 p1c64 与 p1c128 各自的 worker 日志为准。
+主证据包 SHA-256 为 `6aa0881ade440c8c04dd36ac25b52219815e9c6c6ca19ed3356cabed32e7b772`。运行结果以 p1c64 与 p1c128 各自的 worker 日志为准。
 
 补测原件（本地 `out/evidence-p1d128.zip`） · 补全预热输入的补测包（本地 `out/evidence-p1d128-complete.zip`） · [补测 CSV](supplement/single.csv)
 

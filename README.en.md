@@ -42,15 +42,8 @@ UCX logs showed CUDA IPC reads. Per-run NIXL and NVLink receive counters differe
 
 </details>
 
-## Verify without a GPU
+## Verify the measurements
 
-Run from the repository root. The first command checks the published results across **139 four-GPU runs and 27,096 offered requests** using only Python 3.10+ and the standard library. Use Linux for the full suite.
+Run `python tools/check_results.py` to recompute SLO pass counts, policy comparisons and transfer totals from the published tables covering **139 four-GPU runs and 27,096 offered requests**. The script uses only the Python 3.10+ standard library.
 
-```bash
-python tools/check_results.py
-python -m pip install -r requirements.txt
-python -m unittest discover -v
-python src/rehearse.py out/queue-demo
-```
-
-Use a fresh output directory. The rehearsal deliberately times out one sample per policy. [Core](src/) · [Experiments](experiments/) · [Source guide](docs/architecture.md) · [Reproduction](docs/reproduce.md) · [Detailed reports in Chinese](results/README.md)
+[Core](src/) · [Experiments](experiments/) · [Per-run data](results/README.md) · [Methodology](docs/methodology.md) · [Reproduction](docs/reproduce.md)
