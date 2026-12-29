@@ -4,9 +4,9 @@
 
 ## 突发流量下请求在哪里错过时限
 
-![三种布局的首字延迟与时限之比](../assets/p3_burst.png)
+![三种布局的首字延迟与时限之比](charts/p3_burst.png)
 
-[P3 请求表](../results/p3_layout/burst_requests.csv)取自同一策略的三个布局，种子为 101、202、303。每次发流 120 秒，前后各 40 秒为 1.6 req/s，中段为 3.2 req/s。用种子和请求 ID 配对，校验计划到达时刻与请求类型一致。
+[P3 请求表](benchmarks/p3_layout/burst_requests.csv)取自同一策略的三个布局，种子为 101、202、303。每次发流 120 秒，前后各 40 秒为 1.6 req/s，中段为 3.2 req/s。用种子和请求 ID 配对，校验计划到达时刻与请求类型一致。
 
 从首字时间减去计划到达时刻得到 TTFT。短、长请求的时限分别为 1,000 和 4,000 ms。两类请求的 TPOT 上限均为 80 ms。混布没有独立 P 返回时刻，该列留空。
 
@@ -14,15 +14,15 @@
 
 ## 40.10 ms 的传输段里发生了什么
 
-![D0 跨两次 Graph 的复制区间](../assets/p5_graph_p2p.png)
+![D0 跨两次 Graph 的复制区间](charts/p5_graph_p2p.png)
 
-P5 的独立 Nsight Systems 回放包含 6 条请求。用进程及设备映射定位两张解码卡，按同一张卡上超过 10 ms 的复制间隙分段。取最大段，以首个 P2P 事件为零点。[事件表](../results/p5_locality/graph_p2p.csv)保留与 −5 到 45 ms 窗口相交的两张 D 的 Graph 事件，以及 D0 的独立内核和复制。单位为纳秒，窗口边界处保留完整事件。流编号只在本次采集中有效。
+P5 的独立 Nsight Systems 回放包含 6 条请求。用进程及设备映射定位两张解码卡，按同一张卡上超过 10 ms 的复制间隙分段。取最大段，以首个 P2P 事件为零点。[事件表](benchmarks/p5_locality/graph_p2p.csv)保留与 −5 到 45 ms 窗口相交的两张 D 的 Graph 事件，以及 D0 的独立内核和复制。单位为纳秒，窗口边界处保留完整事件。流编号只在本次采集中有效。
 
 D0 的 5,376 次复制共 2 GiB，首末事件跨度为 40.10 ms。该段复制事件互不重叠，逐个相加得到 19.96 ms。两次 Graph 之间相隔 547 µs，其中一个独立内核持续 477 µs。Graph 轨迹空白不能直接解释为 GPU 空闲。时间重合无法给出端到端节省量。
 
 ## 小复制占用了多少时间
 
-![按粒度比较复制次数、字节和时长](../assets/p5_copy_size.png)
+![按粒度比较复制次数、字节和时长](charts/p5_copy_size.png)
 
 | 每次复制 | 次数 | 字节总量 | 事件时长之和 | 单次中位数 |
 |---|---:|---:|---:|---:|
@@ -31,4 +31,4 @@ D0 的 5,376 次复制共 2 GiB，首末事件跨度为 40.10 ms。该段复制�
 
 64 KiB 复制占字节量的 16.2%，占复制时长之和的 76.0%。这个分母只含复制事件，不包括间隙。合并小复制是否改善 TTFT，需要保持布局和负载不变，加入合并前后的对照。不能将该片段外推到全部 120 组 PD 实验，也不能用这次独立采集解释 P3 中某条请求。
 
-运行 `python tools/check_results.py` 核验数据，用 `python tools/plot_evidence.py --lang both` 重绘三张图。另见[四卡全景](../results/p5_locality/nsys.png)和[原始归档复核方法](../results/p5_locality/README.md)。
+运行 `python scripts/tools/check_results.py` 核验数据，用 `python scripts/tools/plot_evidence.py --lang both` 重绘三张图。另见[四卡全景](benchmarks/p5_locality/nsys.png)和[原始归档复核方法](benchmarks/p5_locality/README.md)。

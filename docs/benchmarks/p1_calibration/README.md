@@ -1,6 +1,6 @@
 # 单卡 H20 标定 · 2026-12-24
 
-> 归档复核命令在[独立运行目录](../../docs/reproduce.md)中执行。下方数据链接指向仓库内的历史测量结果。
+> 归档复核命令在[独立运行目录](../../reproduce.md)中执行。下方数据链接指向仓库内的历史测量结果。
 
 ## 如何选双卡起点
 
@@ -53,7 +53,7 @@
 
 补测原件（本地 `out/evidence-p1d128.zip`） · 补全预热输入的补测包（本地 `out/evidence-p1d128-complete.zip`） · [补测 CSV](supplement/single.csv)
 
-原件 SHA-256 为 `5990d51e7eb9f8a1f9adc3d8272176fe86a46d9bfc600817099560fa292573e8`。导出工具漏收预热输入，补全版仅增加 traces/smoke.json，已确认哈希与原 plan.json 一致，内容与 warm/trace.json 一致。原件保留。持有上述本地原始归档时，可在项目根目录复核。
+原件 SHA-256 为 `5990d51e7eb9f8a1f9adc3d8272176fe86a46d9bfc600817099560fa292573e8`。导出工具漏收预热输入，补全版仅增加 scripts/traces/smoke.json，已确认哈希与原 plan.json 一致，内容与 warm/trace.json 一致。原件保留。持有上述本地原始归档时，可在项目根目录复核。
 
 ```powershell
 python p1_view.py out/evidence-p1c64-p1c128.zip "实验记录/P1实测" --supplement out/evidence-p1d128-complete.zip

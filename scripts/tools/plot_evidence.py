@@ -14,7 +14,7 @@ from check_results import ROOT, burst_events, profile_events, rows
 
 
 def render(en, batches, tracks, cp, go, kernel):
-    path = ROOT / "assets"
+    path = ROOT / "docs/charts"
     a, b = cp[0][0], cp[-1][1]
     x0, x1 = kernel
     lanes = {

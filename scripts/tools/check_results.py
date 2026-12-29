@@ -6,13 +6,13 @@ from math import ceil
 from pathlib import Path
 from statistics import median
 
-ROOT = Path(__file__).resolve().parents[1]
-FIGURE = ROOT / "assets/p5_dispatch.svg"
+ROOT = Path(__file__).resolve().parents[2]
+FIGURE = ROOT / "docs/charts/p5_dispatch.svg"
 
 
 def rows(phase, name="trials"):
     folders = {3: "p3_layout", 4: "p4_capacity", 5: "p5_locality"}
-    path = ROOT / "results" / folders[phase] / f"{name}.csv"
+    path = ROOT / "docs/benchmarks" / folders[phase] / f"{name}.csv"
     with path.open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
@@ -79,7 +79,7 @@ def burst_events(trials, events):
 
     if len(groups) != 9 or len(trace) != 768:
         raise ValueError("Expected three matched seeds across three layouts")
-    stats = json.loads((ROOT / "results/p3_layout/overview.json").read_text(encoding="utf8"))
+    stats = json.loads((ROOT / "docs/benchmarks/p3_layout/overview.json").read_text(encoding="utf8"))
     batches = {}
     for key, group in groups.items():
         passed = sum(v[2] == "ok" for v in group.values())

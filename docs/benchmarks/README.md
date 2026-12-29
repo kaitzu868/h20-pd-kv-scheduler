@@ -1,6 +1,6 @@
 # 实验索引与复核指南
 
-[项目首页](../README.md) · [复现指南](../docs/reproduce.md) · [调度算法](../docs/scheduler.md) · [运行与恢复](../docs/operations.md) · [布局配置](../docs/layouts.md)
+[综合报告](report.md) · [English](README.en.md) · [项目首页](../../README.md) · [复现指南](../reproduce.md) · [调度算法](../scheduler.md) · [运行与恢复](../operations.md) · [布局配置](../layouts.md)
 
 ## 从问题找到数据
 
@@ -26,22 +26,22 @@ P4 有一条准入超时，计入发出数和 SLO 分母。P1、P2、预热、�
 
 ## 如何重算
 
-[逐请求和 GPU 事件分析](../docs/profiling.md) · [English](../docs/profiling.en.md)
+[逐请求和 GPU 事件分析](../profiling.md) · [English](../profiling.en.md)
 
-可在仓库根目录执行 `sha256sum -c results/SHA256SUMS` 逐文件核对基准数据与请求轨迹。
+可在仓库根目录执行 `sha256sum -c docs/benchmarks/SHA256SUMS` 逐文件核对基准数据与请求轨迹。
 
-在仓库根目录运行 `python tools/check_results.py`。脚本基于已提交的 CSV 和 JSON，检查组数、P3 布局比值、P4/P5 配对结果和传输量。对 P5 正式组的 5,120 条请求还会重算达标数与短请求 P99，逐次校验回填时被保护的 D。执行 `python tools/check_results.py --write-figure` 可重绘中英两版[派发图](../assets/p5_dispatch.svg)。安装 Matplotlib 后，运行 [`python tools/plot_results.py`](../tools/plot_results.py) 可用仓库内的表格重绘 P3、P4、P5 的中英文对照图。只需英文图时可加 `--lang en`，无需中文字体。
+在仓库根目录运行 `python scripts/tools/check_results.py`。脚本基于已提交的 CSV 和 JSON，检查组数、P3 布局比值、P4/P5 配对结果和传输量。对 P5 正式组的 5,120 条请求还会重算达标数与短请求 P99，逐次校验回填时被保护的 D。执行 `python scripts/tools/check_results.py --write-figure` 可重绘中英两版[派发图](../charts/p5_dispatch.svg)。安装 Matplotlib 后，运行 [`python scripts/tools/plot_results.py`](../../scripts/tools/plot_results.py) 可用仓库内的表格重绘 P3、P4、P5 的中英文对照图。只需英文图时可加 `--lang en`，无需中文字体。
 
 - **追踪一条请求**　按 `seed + policy + id` 连接 P5 请求记录。用 `backfill_for` 查队首，用 `excluded_d` 和 `d` 对照保护卡和实际派发卡。按同种子的 `C2-G` 与 `C2-L` 比较时，先核对两组的 `trace_sha`。
 - **解释一次未达标**　比较 `planned_ms`、`dispatch_ms`、`first_ms`。TTFT 包含迟发和路由等待，路由排队只占其中一段。500 ms 采样不能排除更短的尖峰。
 - **查看离线图表**　克隆后在浏览器打开 [P1](p1_calibration/H20.html)、[P3](p3_layout/H20.html)、[P4](p4_capacity/H20.html) 的 HTML 文件。GitHub 文件页主要展示源码。
-- **重做原始审计**　各报告中的 `out/`、`runs/` 路径是实验机或本地归档路径。含设备标识的日志、ZIP、Nsight 原始文件及模型没有提交。需持有相应原始归档及校验值才能运行 [P2](../experiments/p2_correctness/p2_review.py)、[P3](../experiments/p3_layout/p3_finish.py)、[P4](../experiments/p4_capacity/p4_review.py)、[P5](../experiments/p5_locality/p5_review.py) 的原始复核流程。表格复算不替代硬件采集。
+- **重做原始审计**　各报告中的 `out/`、`runs/` 路径是实验机或本地归档路径。含设备标识的日志、ZIP、Nsight 原始文件及模型没有提交。需持有相应原始归档及校验值才能运行 [P2](../../scripts/experiments/p2_correctness/p2_review.py)、[P3](../../scripts/experiments/p3_layout/p3_finish.py)、[P4](../../scripts/experiments/p4_capacity/p4_review.py)、[P5](../../scripts/experiments/p5_locality/p5_review.py) 的原始复核流程。表格复算不替代硬件采集。
 
 ## 实验设计与配置
 
-[初期设计](../docs/design.md)与[技术方案 v2](../docs/design/h20-proposal-v2.pdf)记录了最初的候选配置，最终配额和策略见上方实测报告。P5-B 前缀缓存联合路由和 TP=2 性能对照未实测。
+[初期设计](../design.md)与[技术方案 v2](../design/h20-proposal-v2.pdf)记录了最初的候选配置，最终配额和策略见上方实测报告。P5-B 前缀缓存联合路由和 TP=2 性能对照未实测。
 
-- [单卡部署](../docs/runbooks/p1.md) · [四卡部署](../docs/runbooks/p3.md) · [P4 容量配置](../docs/runbooks/p4.md) · [P5 容量与采集配置](../docs/runbooks/p5.md)
+- [单卡部署](../runbooks/p1.md) · [四卡部署](../runbooks/p3.md) · [P4 容量配置](../runbooks/p4.md) · [P5 容量与采集配置](../runbooks/p5.md)
 - [P4 选额试算](p4_capacity/sensitivity.csv) · [P5 选额试算](p5_locality/sensitivity.csv)
 
 选额试算固定历史服务时长，只用于选择真机配额。模拟结果不参与上表统计。

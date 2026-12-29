@@ -12,8 +12,8 @@ class DeploymentLayout(unittest.TestCase):
     def test_all_frozen_inputs(self):
         paths = list(data_files())
         self.assertEqual(len(set(paths)), 55)
-        self.assertIn("results/p2_correctness/verification.json", paths)
-        self.assertIn("results/p5_locality/nsys.csv", paths)
+        self.assertIn("docs/benchmarks/p2_correctness/verification.json", paths)
+        self.assertIn("docs/benchmarks/p5_locality/nsys.csv", paths)
 
     def test_staged_sources_and_reference(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -27,6 +27,15 @@ class DeploymentLayout(unittest.TestCase):
                 self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
             self.assertFalse((lab / "runs").exists())
             self.assertFalse((lab / "out").exists())
+
+    def test_trace_names_survive_staging(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lab = stage(Path(tmp) / "lab", minimal=True)
+            source = ROOT / "scripts/traces"
+            expected = {p.name: p.read_bytes() for p in source.glob("*.json")}
+            self.assertEqual(len(expected), 10)
+            staged = {p.name: p.read_bytes() for p in (lab / "traces").glob("*.json")}
+            self.assertEqual(staged, expected)
 
     def test_existing_workspace_is_untouched(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -252,7 +252,7 @@ class CampaignDryRun(unittest.TestCase):
 
         def fixture(client, trace, result, variant, args):
             result.mkdir()
-            trace = campaign.load(Path(trace))
+            trace = campaign.load(campaign.BASE / trace)
             requests = trace["requests"]
             rows = [dict(id=r["id"], status="ok") for r in requests]
             (result/"requests.jsonl").write_text("".join(json.dumps(r)+"\n" for r in rows))
@@ -288,4 +288,3 @@ class CampaignDryRun(unittest.TestCase):
                 campaign.execute(root,"b")
                 self.assertEqual(client.call_count,2)  # one warmup, one invalid receipt
                 self.assertEqual(len(list(report.records(root))),total)
-

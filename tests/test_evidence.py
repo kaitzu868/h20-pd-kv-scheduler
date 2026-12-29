@@ -1,7 +1,7 @@
 """Reject broken per-request joins and traces that invalidate the copy-time calculation."""
 import unittest
 
-from tools.check_results import burst_events, profile_events, rows
+from scripts.tools.check_results import burst_events, profile_events, rows
 
 
 class EvidenceTests(unittest.TestCase):

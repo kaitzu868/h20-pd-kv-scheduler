@@ -1,6 +1,6 @@
 # 设计取舍 · Design decisions
 
-[系统架构](architecture.md) · [调度实现](scheduler.md) · [实测索引](../results/README.md) · [初期方案 PDF](design/h20-proposal-v2.pdf)
+[系统架构](architecture.md) · [调度实现](scheduler.md) · [实测索引](benchmarks/README.md) · [初期方案 PDF](design/h20-proposal-v2.pdf)
 
 ## 为什么先比较布局
 

@@ -7,8 +7,8 @@
 # The manifest was generated with CRLF for the exported reference metadata only.
 **/smoke/reference.json -text whitespace=cr-at-eol
 # Preserve the exact exported tables across platforms.
-results/**/*.csv -text
-results/**/*.html -text
-results/**/*.json -text
-results/**/*.jsonl -text
-traces/*.json -text
+docs/benchmarks/**/*.csv -text
+docs/benchmarks/**/*.html -text
+docs/benchmarks/**/*.json -text
+docs/benchmarks/**/*.jsonl -text
+scripts/traces/*.json -text

@@ -1,6 +1,6 @@
 # 实验运行与断点恢复
 
-[复现指南](reproduce.md) · [实测索引](../results/README.md) · [自动化测试](../tests/README.md)
+[复现指南](reproduce.md) · [实测索引](benchmarks/README.md) · [自动化测试](../tests/README.md)
 
 以下命令在对应阶段的独立 Linux 目录中执行。离线包使用全新目录解压，保留启动脚本、依赖与参考输出的相对路径。核对模型路径、软件版本和 GPU 拓扑后再启动。每个用户同时只运行一个批次。
 
@@ -9,7 +9,7 @@
 | 阶段 | 复现目标 | 操作入口 |
 | --- | --- | --- |
 | P1 | 记录单卡容量与长短请求延迟 | [单卡标定](runbooks/p1.md) |
-| P2 | 对照单卡参考，核验 KV 传输与异常回收 | [双卡结果与核对方法](../results/p2_correctness/README.md) |
+| P2 | 对照单卡参考，核验 KV 传输与异常回收 | [双卡结果与核对方法](benchmarks/p2_correctness/README.md) |
 | P3 | 同一负载比较混布和三种 PD 布局 | [布局与策略选择](runbooks/p3.md) |
 | P4 | 固定 3P1D，对比严格 FIFO 与有界回填 | [单 D 配额](runbooks/p4.md) |
 | P5 | 固定 2P2D，只改变保护范围 | [双 D 配额与时间线](runbooks/p5.md) |

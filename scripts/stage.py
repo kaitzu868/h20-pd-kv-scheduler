@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def data_files():
     """Validate the baseline exports before they become experiment inputs."""
-    for line in (ROOT / "results/SHA256SUMS").read_text(encoding="utf8").splitlines():
+    for line in (ROOT / "docs/benchmarks/SHA256SUMS").read_text(encoding="utf8").splitlines():
         expected, name = line.split("  ", 1)
         source = (ROOT / name).resolve()
-        if not source.is_relative_to(ROOT) or not name.startswith(("results/", "traces/")):
+        if not source.is_relative_to(ROOT) or not name.startswith(("docs/benchmarks/", "scripts/traces/")):
             raise ValueError(f"Unexpected data path: {name}")
         if hashlib.sha256(source.read_bytes()).hexdigest() != expected:
             raise ValueError(f"Baseline checksum mismatch: {name}")
@@ -33,10 +33,10 @@ def stage(target, *, wheels=False, minimal=False):
         "p4_capacity": "P4实测", "p5_locality": "P5实测",
     }
     for name in data_files():
-        if name.startswith("traces/"):
-            files[name] = name
-        elif not minimal or name.startswith("results/p1_calibration/p1c64/smoke/"):
-            _, phase, tail = name.split("/", 2)
+        if name.startswith("scripts/traces/"):
+            files[name.removeprefix("scripts/")] = name
+        elif not minimal or name.startswith("docs/benchmarks/p1_calibration/p1c64/smoke/"):
+            phase, tail = name.removeprefix("docs/benchmarks/").split("/", 1)
             if phase in exports:
                 files[f"实验记录/{exports[phase]}/{tail}"] = name
     if wheels:

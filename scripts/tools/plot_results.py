@@ -11,8 +11,8 @@ import matplotlib.pyplot as plt
 from check_results import ROOT, rows
 from matplotlib.ticker import StrMethodFormatter
 
-OUT = ROOT / "assets"
-DATA = ROOT / "results"
+OUT = ROOT / "docs/charts"
+DATA = ROOT / "docs/benchmarks"
 NAVY, GRAY, GRID = "#1c376e", "#50637e", "#dce4ee"
 BLUE, GREEN, AMBER, RED = "#2e6eb3", "#139773", "#dc7900", "#bd392c"
 mpl.rcParams.update(

@@ -7,7 +7,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m unittest discover -v
-python src/rehearse.py out/queue-demo
+python pd_scheduler/rehearse.py out/queue-demo
 ```
 
 上一次预演目录应保留，重跑请更换输出目录。预演比较 FIFO 与局部保护，每组人为注入一次采样超时，预期 `sampling_errors: 1`。模拟结果仅验证行为，不代表 GPU 性能。
@@ -31,4 +31,4 @@ python p4_rehearse.py evidence/limited
 python p5_rehearse.py evidence/locality
 ```
 
-要验证离线包，可在独立 Linux 目录解压相应版本后运行 `bash p3_validate.sh`、`bash p4_validate.sh` 或 `bash p5_validate.sh`。各包使用各自的全新目录。测试只检验程序行为，真机数据见[实测索引](../results/README.md)。
+要验证离线包，可在独立 Linux 目录解压相应版本后运行 `bash p3_validate.sh`、`bash p4_validate.sh` 或 `bash p5_validate.sh`。各包使用各自的全新目录。测试只检验程序行为，真机数据见[实测索引](../docs/benchmarks/README.md)。
