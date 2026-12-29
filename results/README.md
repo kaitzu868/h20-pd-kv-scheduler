@@ -26,6 +26,8 @@ P4 有一条准入超时，计入发出数和 SLO 分母。P1、P2、预热、�
 
 ## 如何重算
 
+[逐请求和 GPU 事件分析](../docs/profiling.md) · [English](../docs/profiling.en.md)
+
 可在仓库根目录执行 `sha256sum -c results/SHA256SUMS` 逐文件核对基准数据与请求轨迹。
 
 在仓库根目录运行 `python tools/check_results.py`。脚本基于已提交的 CSV 和 JSON，检查组数、P3 布局比值、P4/P5 配对结果和传输量。对 P5 正式组的 5,120 条请求还会重算达标数与短请求 P99，逐次校验回填时被保护的 D。执行 `python tools/check_results.py --write-figure` 可重绘中英两版[派发图](../assets/p5_dispatch.svg)。安装 Matplotlib 后，运行 [`python tools/plot_results.py`](../tools/plot_results.py) 可用仓库内的表格重绘 P3、P4、P5 的中英文对照图。只需英文图时可加 `--lang en`，无需中文字体。

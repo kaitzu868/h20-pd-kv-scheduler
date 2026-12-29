@@ -49,6 +49,8 @@
 
 ## 独立的 Nsight Systems 采集
 
+[Graph 与 P2P 事件片段](graph_p2p.csv) · [时间线与复制粒度分析](../../docs/profiling.md)
+
 ![从 Nsight SQLite 实测事件绘制的四进程时间线与最大传输段放大图](nsys.png)
 
 单独重启服务回放 6 条请求，包含 5 条 512-token 输入和 1 条 8,192-token 输入。采集到 20,486 个 CUDA 内核事件、19,417 个复制事件和 1,030 个 NVTX 事件。通过进程号、启动日志及设备映射区分四个引擎。四个进程各自都看到 CUDA 设备 0。

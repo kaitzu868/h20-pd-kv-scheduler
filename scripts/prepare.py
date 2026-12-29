@@ -55,8 +55,7 @@ def main():
     if Path("实验记录/README.md").exists():
         files.append("实验记录/README.md")
     files += [str(p) for p in (Path("实验记录/八种布局与并行策略.md"),
-                               Path("output/pdf/四卡H20推理系统技术方案-v2.pdf"),
-                               Path("output/documents/四卡H20推理系统技术方案-v2.docx"))
+                               Path("output/pdf/四卡H20推理系统技术方案-v2.pdf"))
               if p.is_file()]
     with zipfile.ZipFile(out / "pending.zip", "w", zipfile.ZIP_DEFLATED) as z:
         for file in files:

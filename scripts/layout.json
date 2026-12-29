@@ -8,7 +8,6 @@
   "funnel.py": "runtime/funnel.py",
   "h20.py": "runtime/h20.py",
   "manage.py": "runtime/manage.py",
-  "output/documents/四卡H20推理系统技术方案-v2.docx": "docs/design/h20-proposal-v2.docx",
   "output/pdf/四卡H20推理系统技术方案-v2.pdf": "docs/design/h20-proposal-v2.pdf",
   "p1_view.py": "experiments/p1_calibration/p1_view.py",
   "p2_review.py": "experiments/p2_correctness/p2_review.py",

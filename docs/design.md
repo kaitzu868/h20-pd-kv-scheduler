@@ -1,67 +1,21 @@
-# 4×H20 96GB 单机推理项目
+# 设计取舍 · Design decisions
 
-> 本文保留早期方案，供比较设计假设与实测结果。[实测索引](../results/README.md)列出了最终采用的配额和验证范围。四卡实验使用 Qwen3-32B-FP8、BF16 KV、TP=1，未测 TP=2 或 Mooncake 后端。
+[系统架构](architecture.md) · [调度实现](scheduler.md) · [实测索引](../results/README.md) · [初期方案 PDF](design/h20-proposal-v2.pdf)
 
-## 研究问题
+## 为什么先比较布局
 
-长请求突发时，能否在 Prefill 前根据 Decode 端剩余 KV 软预算限制在途请求，减少无效预填充并提高达标吞吐？哪些负载下 PD 分离会输给混布？
+固定 Qwen3-32B-FP8、TP=1、BF16 KV 和最少在途请求策略，改变四张卡的分工。长输入让预填充压力集中。P3 先问增加解码副本能否弥补预填充排队，再根据首字延迟和生成速度分别判断。真实流量的输入分布或前缀复用率改变后需要重新选型。
 
-## 从一次路由决策开始
+## 为什么单独限制 KV
 
-假设两个 Decode 实例各有四个在途请求，D0 是四条 8192 输入、128 输出的长请求，D1 是四条 512 输入、256 输出的短请求。按 16 token 一块，预留量分别为 2080 和 192 块。若各有 2304 块预算，再来一条需 520 块的长请求，最短队列看到平局，容量准入只能选择 D1。这是演示算例。真实记录见[双 D 保护期内的三次回填](../results/p5_locality/README.md)。
+P3 精测的 D 端最高采样水位只有 21.42%，没有触发回填。为隔离调度效果，P4 固定 3P1D，把 D 的 KV 限制为 14 GiB，对比 FIFO 和回填加老化。P5 固定 2P2D，每张 D 8.5 GiB，在相同准入规则下比较两种保护范围。软预留覆盖整个在途请求，和实际驻留块数分开统计。
 
-| 观众要弄明白的事 | 最终呈现 | 实验时必须保留的材料 |
-| --- | --- | --- |
-| 哪些部分由自己实现 | 一张请求路径图，标出调度决策、P/D 实例、NIXL 和异常回收 | 对应代码版本、关键函数、逐请求事件 |
-| 多大负载下值得分离 | 长短请求分别展示到达率与 Goodput 曲线，标注退化区间和重复实验波动 | 固定 SLO、独立种子、原始样本、拒绝率、迟发误差 |
-| 收益来自选路还是准入 | 固定同一 P/D 布局，比较最短队列、仅改选路、仅加准入、两者同时开启 | 四组共享轨迹和容量配置，另保留调优后的四卡混布对照 |
-| 突发时实际发生了什么 | 同一时间轴展示排队、KV 水位、抢占、长短请求尾延迟，附对应 Nsight 片段 | 对时信息、采样间隔、原始指标、传输字节、可关联的事件和时间线 |
-| 策略会在何时失效 | 保留一例无收益或退化负载，以及一次取消或超时后的恢复过程 | 原始日志、重现步骤、失败假设和修复复测 |
+## 哪些仍是候选方案
 
-## 32B 主实验与显存预算
+PDF 保留早期假设。实际测量只覆盖 TP=1，未测前缀联合路由、TP=2 性能或 Mooncake 对照。模型执行和 KV 传输使用现有引擎和连接器，外部控制逻辑见[源码导览](architecture.md)。
 
-Qwen3-14B BF16 用于可选联调，已经有 32B FP8 权重时可以直接从主模型开始。A/B/C 全程固定相同的 FP8 检查点、BF16 KV、TP=1、分词器与上下文上限。四卡显存不能直接合并成一个 KV 池。以每个实例启动日志中的实际可用 KV token 数决定负载阶梯。
+## English
 
-| 模型 | 权重文件合计 | 每 token 的 BF16 KV | 单条 8192 token 的 KV |
-| --- | ---: | ---: | ---: |
-| Qwen3-14B BF16（可选联调） | 27.51 GiB | 160 KiB | 1.25 GiB |
-| Qwen3-32B-FP8（主实验） | 31.98 GiB | 256 KiB | 2 GiB |
-| Qwen3-32B BF16（可选 D 组） | 61.02 GiB | 256 KiB | 2 GiB |
+P3 varies the prefill and decode split under the same fewest-in-flight policy. Peak sampled decode KV usage was 21.42% in the matched trials, with no backfill. P4 therefore isolates FIFO versus backfill with aging on one constrained decoder. P5 varies the protection scope on two constrained decoders. Reservations cover in-flight requests and are tracked separately from resident KV blocks.
 
-按全模型 K 和 V 两份、层数 × 8 个 KV 头 × 128 维 × 2 字节计算。表中为未分片且无前缀复用的逻辑量，不计块对齐、生成增长和运行时开销。TP=2 时表中 KV 为两卡合计。权重 FP8 不会自动把 BF16 KV 传输量减半。见 [FP8 配置](https://huggingface.co/Qwen/Qwen3-32B-FP8/blob/main/config.json)与[权重索引](https://huggingface.co/Qwen/Qwen3-32B-FP8/blob/main/model.safetensors.index.json)。
-
-数据来源为 Qwen 官方的 [14B 配置](https://huggingface.co/Qwen/Qwen3-14B/blob/main/config.json)、[14B 权重索引](https://huggingface.co/Qwen/Qwen3-14B/blob/main/model.safetensors.index.json)、[32B 配置](https://huggingface.co/Qwen/Qwen3-32B/blob/main/config.json)和 [32B 权重索引](https://huggingface.co/Qwen/Qwen3-32B/blob/main/model.safetensors.index.json)。
-
-## 验证顺序
-
-1. 固定到达时刻、提示词、输出上限和随机种子，按请求 ID 核对调度事件与 KV 释放。
-2. 在 1P1D 下检查 P2P 可达性，用 UCX 协议日志、拓扑和硬件计数交叉核对传输路径。固定输入和贪心解码，验证输出、取消及超时回收。
-3. 以四副本混布为基线，先比较静态 PD 布局，再固定布局比较选路、准入与回填。切换连接器或并行度需单独对照。
-
-## 自己实现的核心
-
-- **选 Decode 实例。** 使用路由器的在途请求账本。C0 按加入新请求后的预留块数除以软预算排序，同分时比较请求数，再轮转。采样数据只用于诊断，避免重复扣减。
-- **在 Prefill 前准入。** C1 按输入和输出上界之和向上取整分块，过滤超过软预算的 D，按 FIFO 等待。C2 允许向后查看 8 条请求，选择最早能放下且更小的请求。队首等待达 500 ms 或被绕过 4 次后，从能独立容纳它的在线 D 中固定当前剩余块最多的一张，只禁止绕行请求使用该 D。其他 D 继续工作。目标离线后重选，队首离开即解除。软预留不锁定引擎物理块。
-- **连续监测。** 独立线程和 HTTP 客户端每 500 ms 并行抓取 P、D 或混布实例的指标。单次超时 300 ms，标记缺测。用未扣余量的物理块数作分母，对齐路由预留、KV 水位、队列与抢占。短于采样周期的峰值可能漏掉，结合前后快照审计。
-- **异常回收。** 对完成、取消和失败做幂等处理。超时后先核对后端状态，区分路由额度返还和引擎实际释放 KV。注入 P 完成后 D 断连、传输超时、重复终止事件，验证停止注流后未结请求、在途额度、过期计数和可用块的恢复情况。利用 [vLLM 指标](https://docs.vllm.ai/en/stable/usage/metrics/) 和连接器指标交叉核对。
-
-## 四卡实验矩阵
-
-**v2 执行顺序。** 先标定混布。正常容量下以 4 档负载粗扫 44 组。常规精测 30 组，加 C2 共 36 组。若 3P1D 胜出，加测入选多 D 布局，含 C2 共 54 组。另选 16 或 24 GiB 仅限制 D 和混布的 KV，保持 P 端 0.90，复用同样的精测配置，单列结果。见[可执行流程](operations.md)。
-
-| 组别 | 四卡布局 | 要回答的问题 |
-| --- | --- | --- |
-| A | 32B FP8，四个单卡混布副本，开启并调优 Chunked Prefill | 强基线能承受多大负载？ |
-| B | 32B FP8，固定 1P3D、2P2D、3P1D，先用最短队列 | 哪个比例适合哪种输入输出长度？ |
-| C | 32B FP8，对比 C0 容量感知选路、C1 FIFO 准入和 C2 局部保护回填 | 选路、准入与回填各自对长短请求有何影响？ |
-| D | 32B BF16，两组 TP=2 混布，对比一组 TP=2 做 P、另一组 TP=2 做 D | 在 BF16、TP=2 内部比较混布与分离，避免跨精度归因 |
-
-3P1D 和 D 组的 PD 布局只有一个 Decode 实例，只能验证准入和 PD 开销，不能验证多 D 选路。可用 Nsight Systems 分辨 TP 组内集合通信与组间 KV 传输。如果要单独量化 TP 的影响，补测同精度 FP8 TP=2。优先完成 A、B、C。
-
-**建议负载。** 用 512 输入 / 256 输出和 8192 输入 / 128 输出两类请求，先分别测，再按 8∶2 混合，最后在稳定流量上加一段 2 倍到达率突发。按固定时间开环发送，保证不同系统看到同样的请求。先关闭前缀复用，避免重复提示词干扰。跑预实验后固定长短请求各自的 SLO，按同样的调参预算选基线，再用独立轨迹重复至少三次，注明样本量与波动。
-
-**主指标。** Goodput = 测量窗口内到达、成功且同时满足 TTFT 与 TPOT 门槛的请求数 ÷ 窗口秒数。窗口结束后对这批请求等待到完成或统一超时。拒绝、失败、超时均不得计为达标。时间从客户端计划到达算起，包含路由排队，同时单独记录发压端迟发误差。分长短请求报告达标率、拒绝率、P99 TTFT、P99 TPOT 和逐 token 的 P99 ITL。SSE 分包合并时注明 ITL 的测量限制。
-
-## 实测范围
-
-本轮验证了固定布局、受限 KV 调度、故障恢复和 NIXL 传输路径。单卡高压力补测出现过抢占，四卡受限 KV 对照中未观测到 D 端抢占。具体指标见[实验索引](../results/README.md)。
+The PDF describes early hypotheses. TP=2 performance, joint prefix routing and Mooncake comparisons were not measured. Layout gains and admission-policy gains come from different conditions.

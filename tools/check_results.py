@@ -38,10 +38,117 @@ def layout_results(trials):
               (round(100 * (split[0] / base[0] - 1), 1), base[1], split[1]), expected)
         if burst == "True":
             check("P3 2P2D burst gain %", round(100 * (groups["2p2d"][0] / base[0] - 1), 1), -22.8)
+
+
+def burst_events(trials, events):
+    """Reconstruct each SLO outcome from replay timestamps, then compare with the exports."""
+    selected = {
+        (r["layout"], r["seed"]): r
+        for r in trials
+        if r["stage"] == "fine" and r["policy"] == "shortest" and r["burst"] == "True"
+    }
+    groups = {key: {} for key in selected}
+    trace = {}
+    for r in events:
+        layout, seed, rid = r["layout"], r["seed"], r["id"]
+        group = groups[layout, seed]
+        if rid in group or r["status"] != "ok" or r["kind"] not in ("short", "long"):
+            raise ValueError(f"Duplicate or unexpected request: {layout}, {seed}, {rid}")
+        planned, dispatch, first, reported, tpot = (
+            float(r[k]) for k in ("planned_ms", "dispatch_ms", "first_ms", "ttft_ms", "tpot_ms")
+        )
+        prefill = None if r["prefill_end_ms"] == "" else float(r["prefill_end_ms"])
+        if (prefill is None) != (layout == "mixed"):
+            raise ValueError("Missing or unexpected prefill timestamp")
+        if not (
+            0 <= planned <= dispatch <= first
+            and 0 <= tpot < float("inf")
+            and abs(first - planned - reported) < 1e-6
+        ):
+            raise ValueError("Invalid timestamp or TTFT")
+        if prefill is not None and not dispatch <= prefill <= first:
+            raise ValueError("Prefill timestamp outside request")
+        signature = planned, r["kind"]
+        if trace.setdefault((seed, rid), signature) != signature:
+            raise ValueError("Unmatched burst traces")
+        limit = 1000 if r["kind"] == "short" else 4000
+        late = first - planned > limit
+        p_late = prefill is not None and prefill - dispatch > limit
+        outcome = "P" if p_late else "miss" if late or tpot > 80 else "ok"
+        group[rid] = (planned / 1000, (first - planned) / limit, outcome, late, tpot > 80)
+
+    if len(groups) != 9 or len(trace) != 768:
+        raise ValueError("Expected three matched seeds across three layouts")
     stats = json.loads((ROOT / "results/p3_layout/overview.json").read_text(encoding="utf8"))
-    burst = stats["shortest"]["2p2d_burst"]
-    check("P3 late before leaving P / late TTFT",
-          (burst["p_duration_over_threshold"], burst["ttft_miss"]), (215, 225))
+    batches = {}
+    for key, group in groups.items():
+        passed = sum(v[2] == "ok" for v in group.values())
+        if len(group) != 256 or passed != int(selected[key]["passed"]):
+            raise ValueError(f"P3 request count or SLO mismatch: {key}")
+        batches.setdefault(key[0], []).extend(group.values())
+    for layout, batch in batches.items():
+        counts = (
+            len(batch),
+            sum(v[3] for v in batch),
+            sum(v[4] for v in batch),
+            sum(v[2] == "P" for v in batch),
+        )
+        summary = stats["shortest"][layout + "_burst"]
+        check(
+            f"P3 {layout} requests / late TTFT / late TPOT / P alone over limit",
+            counts,
+            tuple(summary[k] for k in ("total", "ttft_miss", "tpot_miss", "p_duration_over_threshold")),
+        )
+    split = batches["2p2d"]
+    check(
+        "P3 2P2D late before leaving P / all misses",
+        (sum(v[2] == "P" for v in split), sum(v[2] != "ok" for v in split)),
+        (215, 225),
+    )
+    return batches
+
+
+def profile_events(events):
+    """Validate the independent D0 close-up. No overlap or bandwidth inferred from elapsed time."""
+    tracks = {}
+    copies = []
+    for row in events:
+        s, e, stream, size = (int(row[k]) for k in ("start_ns", "end_ns", "stream", "bytes"))
+        key = row["role"], row["event"]
+        if e <= s or key not in {("D0", "copy"), ("D0", "graph"), ("D1", "graph"), ("D0", "kernel")}:
+            raise ValueError("Invalid profile interval")
+        tracks.setdefault(key, []).append((s, e, size, stream))
+        if key == ("D0", "copy"):
+            copies.append((s, e, size))
+    lanes = [stream for _, _, _, stream in tracks["D0", "copy"]]
+    check("D0 copies by stream", [lanes.count(i) for i in range(1388, 1392)], [1344] * 4)
+    # The duration sum is meaningful here because none of the copy events overlap.
+    if any(x[1] > y[0] for x, y in zip(copies, copies[1:])):
+        raise ValueError("Unsorted or overlapping copies")
+    check(
+        "D0 copies / bytes / elapsed ns / summed duration ns",
+        (
+            len(copies),
+            sum(v[2] for v in copies),
+            copies[-1][1] - copies[0][0],
+            sum(e - s for s, e, _ in copies),
+        ),
+        (5376, 2**31, 40101938, 19955146),
+    )
+    for size, expected in [(65536, (5312, 15169831, 2624)), (28114944, (64, 4785315, 74560))]:
+        durations = [e - s for s, e, n in copies if n == size]
+        check(
+            f"{size} B: count / sum ns / median ns",
+            (len(durations), sum(durations), median(durations)),
+            expected,
+        )
+    graphs = [(s, e) for s, e, *_ in tracks["D0", "graph"] if s < copies[-1][1] and e > copies[0][0]]
+    check("D0 graph intervals intersecting burst", graphs, [(-3448418, 18373448), (18920936, 40727315)])
+    kernel = max(
+        (e - s, s, e) for s, e, *_ in tracks["D0", "kernel"] if graphs[0][1] <= s < e <= graphs[1][0]
+    )
+    check("Longest kernel in graph gap (ns)", kernel[0], 477184)
+    return tracks, copies, graphs, kernel[1:]
 
 
 def paired_results(phase, trials, before, after):
@@ -196,6 +303,8 @@ def main():
           (len(runs), sum(int(r["offered"]) for r in runs),
            sum(int(r["ok"] if "ok" in r else r["returned"]) for r in runs)), (139, 27096, 27095))
     layout_results(p3)
+    burst_events(p3, rows(3, "burst_requests"))
+    profile_events(rows(5, "graph_p2p"))
     paired_results(4, p4, "C1", "C2")
     paired_results(5, p5, "C2-G", "C2-L")
     transport(p4, p5)

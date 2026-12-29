@@ -9,24 +9,16 @@ wheels/
 *.nsys-rep
 simulation.json
 
-# Personal interview prep, resume notes, and internal host handover logs
-简历项目条目.md
-项目面试题库.md
-项目学习手册.md
-H20项目复习.html
-study_view.html
-study_view.py
-项目进度.md
-无卡实例交接.md
-双卡开机与验收.md
-实验记录/P1单卡交接.md
-
-# Redundant archives and superseded v1 drafts
-实验记录/phase0-cpu.zip
-实验记录/P3实测.html
-实验记录/P3进度.html
-output/pdf/四卡H20推理系统技术方案.pdf
-output/documents/四卡H20推理系统技术方案.docx
+# Keep local notes and machine-specific material outside the public tree.
+/private/
+/local/
+/*.md
+!/README.md
+!/README.en.md
+/*.html
+/study_*.py
+/实验记录/
+/output/
 
 # Local validation and profiling artifacts
 .local-deps/

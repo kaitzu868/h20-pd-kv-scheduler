@@ -11,7 +11,7 @@ from scripts.stage import ROOT, data_files, stage
 class DeploymentLayout(unittest.TestCase):
     def test_all_frozen_inputs(self):
         paths = list(data_files())
-        self.assertEqual(len(set(paths)), 53)
+        self.assertEqual(len(set(paths)), 55)
         self.assertIn("results/p2_correctness/verification.json", paths)
         self.assertIn("results/p5_locality/nsys.csv", paths)
 
