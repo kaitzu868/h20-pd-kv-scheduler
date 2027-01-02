@@ -1,0 +1,211 @@
+[
+  {
+    "id": "base01",
+    "description": "2p2d default LBHNC descriptor probe",
+    "suite": "probe",
+    "cache": "default",
+    "layouts": [
+      "2p2d"
+    ],
+    "hook": true,
+    "profile": false,
+    "points": 4,
+    "valid": 4,
+    "duration_s": 179.64,
+    "zip_bytes": 3334324,
+    "zip_sha256": "f2e836452b9ac94d52d3840eec40d369473652980d335aba69a849f7267a8bad",
+    "brackets": {}
+  },
+  {
+    "id": "pack01",
+    "description": "2p2d unpatched BLHNC descriptor probe",
+    "suite": "probe",
+    "cache": "blhnc",
+    "layouts": [
+      "2p2d"
+    ],
+    "hook": true,
+    "profile": false,
+    "points": 4,
+    "valid": 4,
+    "duration_s": 201.98,
+    "zip_bytes": 3312626,
+    "zip_sha256": "717559d7cc84788f1b847528492ee0271f827837c50392398578f25a8e28d351",
+    "brackets": {}
+  },
+  {
+    "id": "time01",
+    "description": "2p2d default LBHNC un-instrumented Nsight timeline",
+    "suite": "probe",
+    "cache": "default",
+    "layouts": [
+      "2p2d"
+    ],
+    "hook": false,
+    "profile": true,
+    "points": 4,
+    "valid": 4,
+    "duration_s": 204.73,
+    "zip_bytes": 48619093,
+    "zip_sha256": "fa3a9cff35150854e4000b1272fba5b22ab8e60899aa3327a5aba7b98e644c40",
+    "brackets": {}
+  },
+  {
+    "id": "tpdiag01",
+    "description": "tp2-mixed and tp2-pd default un-instrumented Nsight timeline",
+    "suite": "probe",
+    "cache": "default",
+    "layouts": [
+      "tp2-mixed",
+      "tp2-pd"
+    ],
+    "hook": false,
+    "profile": true,
+    "points": 8,
+    "valid": 8,
+    "duration_s": 664.48,
+    "zip_bytes": 124390006,
+    "zip_sha256": "41cda7a71dd701d3998b9fa4ee73695c39853e534e2fb1fe49ceb242571eea02",
+    "brackets": {}
+  },
+  {
+    "id": "row02",
+    "description": "2p2d patched blhnc_row whole-row GQA descriptor probe",
+    "suite": "probe",
+    "cache": "blhnc_row",
+    "layouts": [
+      "2p2d"
+    ],
+    "hook": true,
+    "profile": false,
+    "points": 4,
+    "valid": 4,
+    "duration_s": 171.82,
+    "zip_bytes": 867123,
+    "zip_sha256": "af62e5dbac75ca12cb16781c463367682dd0e7b3ab8b8475a9890a505fa1537a",
+    "brackets": {}
+  },
+  {
+    "id": "rowtime01",
+    "description": "2p2d and tp2-pd patched blhnc_row un-instrumented Nsight timeline",
+    "suite": "probe",
+    "cache": "blhnc_row",
+    "layouts": [
+      "2p2d",
+      "tp2-pd"
+    ],
+    "hook": false,
+    "profile": true,
+    "points": 8,
+    "valid": 8,
+    "duration_s": 371.63,
+    "zip_bytes": 32870632,
+    "zip_sha256": "4986dd9868a97bbd3d04141256f467837df4c6d99c0658f3245d96332d3dc717",
+    "brackets": {}
+  },
+  {
+    "id": "mix01",
+    "description": "3p1d, tp2-mixed, tp2-pd mixed workload sweep (default)",
+    "suite": "tp",
+    "cache": "default",
+    "layouts": [
+      "3p1d",
+      "tp2-mixed",
+      "tp2-pd"
+    ],
+    "hook": false,
+    "profile": false,
+    "points": 11,
+    "valid": 11,
+    "duration_s": 993.44,
+    "zip_bytes": 6771405,
+    "zip_sha256": "9f7e201b27eace582037073691128d62e69b19b329b3dd446c2a6b2ac556bbe9",
+    "brackets": {
+      "3p1d-mixed": {
+        "state": "bracket",
+        "passed": 3.2,
+        "fail": 4.8
+      },
+      "tp2-mixed-mixed": {
+        "state": "bracket",
+        "passed": 2.4,
+        "fail": 3.2
+      },
+      "tp2-pd-mixed": {
+        "state": "below_floor",
+        "fail": 1.6
+      }
+    }
+  },
+  {
+    "id": "mixrow01",
+    "description": "tp2-pd mixed workload sweep (patched blhnc_row)",
+    "suite": "tp",
+    "cache": "blhnc_row",
+    "layouts": [
+      "tp2-pd"
+    ],
+    "hook": false,
+    "profile": false,
+    "points": 2,
+    "valid": 2,
+    "duration_s": 216.63,
+    "zip_bytes": 881733,
+    "zip_sha256": "865e1679cbcc7db0c3b3793f13f532a5966316c33702c0f40e4da68bddb88c8d",
+    "brackets": {
+      "tp2-pd-mixed": {
+        "state": "below_floor",
+        "fail": 1.6
+      }
+    }
+  },
+  {
+    "id": "scan02",
+    "description": "mixed, 3p1d, 1p3d normal-KV saturation sweep (8K->128 & 512->2K)",
+    "suite": "sweep",
+    "cache": "default",
+    "layouts": [
+      "mixed",
+      "3p1d",
+      "1p3d"
+    ],
+    "hook": false,
+    "profile": false,
+    "points": 29,
+    "valid": 29,
+    "duration_s": 3334.26,
+    "zip_bytes": 41129216,
+    "zip_sha256": "bb89b02e471b9b7ef72704c12df330cdbb663b4d45bab359aa839c1d3551aef4",
+    "brackets": {
+      "mixed-input": {
+        "state": "bracket",
+        "passed": 1,
+        "fail": 1.5
+      },
+      "mixed-output": {
+        "state": "lower_bound",
+        "passed": 4
+      },
+      "3p1d-input": {
+        "state": "bracket",
+        "passed": 1,
+        "fail": 1.5
+      },
+      "3p1d-output": {
+        "state": "bracket",
+        "passed": 1,
+        "fail": 1.5
+      },
+      "1p3d-input": {
+        "state": "bracket",
+        "passed": 0.25,
+        "fail": 0.5
+      },
+      "1p3d-output": {
+        "state": "bracket",
+        "passed": 3,
+        "fail": 4
+      }
+    }
+  }
+]
